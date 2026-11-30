@@ -135,7 +135,73 @@
   const planet = (o = {}) => `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><circle cx="150" cy="150" r="130" fill="${o.color || '#4FA3E0'}" stroke="${INK}" stroke-width="7"/>
       <path d="M70 110 Q110 80 140 110 Q160 150 120 170 Q80 170 70 110Z M180 170 Q220 150 240 190 Q220 240 180 220Z" fill="#6CC28A" stroke="${INK}" stroke-width="4"/><ellipse cx="100" cy="80" rx="34" ry="18" fill="#fff" opacity=".5"/></svg>`;
 
-  window.ART = Object.assign(window.ART || {}, { graph, arrow, lens, circuit, crate, ball, car, atom, magnet, thermo, beaker, planet });
+  // Hong Kong double-decker bus (side view, facing right) and a lorry (facing right)
+  const bus = (o = {}) => {
+    const c = o.color || '#E2483D';
+    const win = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="70" rx="12" fill="#BFE6FF" stroke="${INK}" stroke-width="5"/>`;
+    return `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="20" width="612" height="340" rx="40" fill="${c}" stroke="${INK}" stroke-width="8"/>
+      <rect x="12" y="188" width="612" height="34" fill="#FFF3D6" stroke="${INK}" stroke-width="5"/>
+      ${[40, 170, 300, 430].map(x => win(x, 60, 110)).join('')}<rect x="552" y="60" width="62" height="96" rx="14" fill="#BFE6FF" stroke="${INK}" stroke-width="5"/>
+      ${[40, 170, 300].map(x => win(x, 246, 110)).join('')}<rect x="440" y="240" width="76" height="114" rx="8" fill="#BFE6FF" stroke="${INK}" stroke-width="5"/>
+      <rect x="540" y="246" width="74" height="86" rx="14" fill="#BFE6FF" stroke="${INK}" stroke-width="5"/>
+      <circle cx="130" cy="362" r="46" fill="#3B3F52" stroke="${INK}" stroke-width="7"/><circle cx="130" cy="362" r="16" fill="#C9C9D6"/>
+      <circle cx="500" cy="362" r="46" fill="#3B3F52" stroke="${INK}" stroke-width="7"/><circle cx="500" cy="362" r="16" fill="#C9C9D6"/>
+      <ellipse cx="160" cy="44" rx="80" ry="10" fill="#fff" opacity=".35"/></svg>`;
+  };
+  const truck = (o = {}) => `<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="20" width="320" height="200" rx="16" fill="${o.box || '#F2A600'}" stroke="${INK}" stroke-width="8"/>
+      <path d="M340 70 L430 70 Q470 74 492 130 L506 150 L506 220 L340 220Z" fill="${o.color || '#3FAE6B'}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M362 90 L424 90 Q448 96 462 140 L362 140Z" fill="#BFE6FF" stroke="${INK}" stroke-width="5"/>
+      ${[90, 230, 430].map(x => `<circle cx="${x}" cy="226" r="40" fill="#3B3F52" stroke="${INK}" stroke-width="7"/><circle cx="${x}" cy="226" r="14" fill="#C9C9D6"/>`).join('')}
+      ${o.text ? txt(170, 142, o.text, { fs: 64, font: 'HKBlack' }) : ''}</svg>`;
+
+  // ------------------------------------------------------------ free-form vector / force diagram (pixel coords, y down)
+  // opt: {w,h,bare, items:[
+  //   {t:'arrow', a:[x,y], b:[x,y], color, w, label, lp:[dx,dy], fs, dash}
+  //   {t:'line', pts:[[x,y]..], color, w, dash, fill, close}
+  //   {t:'text', x, y, text, fs, color, anchor}
+  //   {t:'arc', c:[x,y], r, a0, a1, color, label, lp:[dx,dy]}      (degrees, 0 = +x, counter-clockwise on screen)
+  //   {t:'box', c:[x,y], w, h, rot, color, text, fs}               (clay crate centred at c, rotated rot deg)
+  //   {t:'dot', c:[x,y], r, color, label, lp}]}
+  const diagram = (o = {}) => {
+    const W = o.w || 900, H = o.h || 600;
+    let s = o.bare ? '' : `<rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="28" fill="#FFFDF4" stroke="${INK}" stroke-width="6"/>`;
+    const lab = (x, y, t, c, fs, anchor) => txt(x, y, t, { fs: fs || 34, font: 'HKBlack', fill: c || INK, anchor: anchor || 'middle', extra: ' stroke="#fff" stroke-width="8" paint-order="stroke"' });
+    (o.items || []).forEach(it => {
+      const c = it.color || '#E2483D';
+      if (it.t === 'arrow') {
+        const [x1, y1] = it.a, [x2, y2] = it.b, w = it.w || 10, L = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1);
+        const hs = Math.min(w * 3.2, L * 0.45), ex = x2 - Math.cos(ang) * hs * 0.8, ey = y2 - Math.sin(ang) * hs * 0.8;
+        if (!it.dash) s += `<path d="M${x1} ${y1} L${ex} ${ey}" stroke="${INK}" stroke-width="${w + 6}" stroke-linecap="round"/>`;
+        s += `<path d="M${x1} ${y1} L${ex} ${ey}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${it.dash ? ' stroke-dasharray="16 12"' : ''}/>`;
+        s += arrowHead(x2, y2, ang * 180 / Math.PI, hs, c);
+        if (it.label) { const [dx, dy] = it.lp || [0, -24]; s += lab((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, it.label, c, it.fs); }
+      } else if (it.t === 'line') {
+        const d = it.pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ') + (it.close ? 'Z' : '');
+        s += `<path d="${d}" fill="${it.fill || 'none'}" stroke="${it.color || INK}" stroke-width="${it.w || 6}" stroke-linejoin="round" stroke-linecap="round"${it.dash ? ' stroke-dasharray="14 10"' : ''}/>`;
+      } else if (it.t === 'text') {
+        s += lab(it.x, it.y, it.text, it.color, it.fs, it.anchor);
+      } else if (it.t === 'arc') {
+        const [cx, cy] = it.c, r = it.r || 60, a0 = (it.a0 || 0) * Math.PI / 180, a1 = (it.a1 || 30) * Math.PI / 180;
+        const P = a => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+        const [sx, sy] = P(a0), [ex2, ey2] = P(a1);
+        s += `<path d="M${sx} ${sy} A${r} ${r} 0 ${Math.abs(a1 - a0) > Math.PI ? 1 : 0} ${a1 > a0 ? 0 : 1} ${ex2} ${ey2}" fill="none" stroke="${it.color || INK}" stroke-width="5"/>`;
+        if (it.label) { const am = (a0 + a1) / 2, [dx, dy] = it.lp || [0, 0]; s += lab(cx + (r + 34) * Math.cos(am) + dx, cy - (r + 34) * Math.sin(am) + 12 + dy, it.label, it.color, it.fs || 32); }
+      } else if (it.t === 'box') {
+        const [cx, cy] = it.c, bw = it.w || 160, bh = it.h || 120;
+        s += `<g transform="translate(${cx} ${cy}) rotate(${-(it.rot || 0)})"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="14" fill="${it.color || '#E0A55E'}" stroke="${INK}" stroke-width="6"/>
+          <path d="M${-bw / 2} ${-bh / 6} L${bw / 2} ${-bh / 6} M${-bw / 2} ${bh / 6} L${bw / 2} ${bh / 6}" stroke="${INK}" stroke-opacity=".3" stroke-width="4"/>${it.text ? txt(0, (it.fs || 40) * 0.36, it.text, { fs: it.fs || 40, font: 'HKBlack' }) : ''}</g>`;
+      } else if (it.t === 'dot') {
+        const [cx, cy] = it.c;
+        s += `<circle cx="${cx}" cy="${cy}" r="${it.r || 12}" fill="${it.color || '#FFD84D'}" stroke="${INK}" stroke-width="5"/>`;
+        if (it.label) { const [dx, dy] = it.lp || [0, -26]; s += lab(cx + dx, cy + dy, it.label, INK, it.fs); }
+      }
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" overflow="visible">${s}</svg>`;
+  };
+
+  window.ART = Object.assign(window.ART || {}, { graph, arrow, lens, circuit, crate, ball, car, atom, magnet, thermo, beaker, planet, diagram, bus, truck });
 
   // ------------------------------------------------------------ dynamic (per-frame) elements
   // Each fn(el, tl, opt) receives local time tl = t - at (≥0) and must be deterministic.
@@ -189,6 +255,39 @@
     const at = s => { s = ((s % per) + per) % per; const a = W - 2 * m, b = H - 2 * m;
       return s < a ? [m + s, m] : s < a + b ? [W - m, m + s - a] : s < 2 * a + b ? [W - m - (s - a - b), H - m] : [m, H - m - (s - 2 * a - b)]; };
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${Array.from({ length: n }, (_, i) => { const [x, y] = at(i * per / n + tl * (o.speed || 80)); return `<circle cx="${x}" cy="${y}" r="10" fill="#FFD84D" stroke="${INK}" stroke-width="3"/>`; }).join('')}</svg>`;
+  };
+  // vertical throw from the ground: {u, g, scale(px per m), w, h, slow, vec(bool), tmax}
+  //   real kinematics: y = ut − ½gt², v = u − gt; ball returns to ground at 2u/g and stays there
+  dyn.vthrow = (el, tl, o) => {
+    const W = o.w || 400, H = o.h || 800, g = o.g || 9.81, u = o.u || 15, k = o.scale || 40, gy = H - 50, cx = W / 2;
+    const tf = 2 * u / g, tr = tl / (o.slow || 1), t = Math.min(o.loop ? tr % (tf + o.loop) : tr, tf);
+    const y = u * t - g * t * t / 2, v = u - g * t, by = gy - y * k;
+    const top = gy - u * u / (2 * g) * k;
+    let s = `<path d="M20 ${gy} L${W - 20} ${gy}" stroke="${INK}" stroke-width="8"/>`;
+    s += `<path d="M${cx - 120} ${top} L${cx + 120} ${top}" stroke="#8E96A8" stroke-width="4" stroke-dasharray="12 10"/>` + txt(cx + 128, top + 10, `H`, { fs: 34, font: 'HKBlack', anchor: 'start' });
+    s += `<circle cx="${cx}" cy="${by - 26}" r="26" fill="#FFD84D" stroke="${INK}" stroke-width="6"/>`;
+    if (o.vec) {
+      const L = v * 9;   // velocity arrow (px per m/s)
+      if (Math.abs(L) > 14) s += `<path d="M${cx + 50} ${by - 26} L${cx + 50} ${by - 26 - L}" stroke="#3FAE6B" stroke-width="10" stroke-linecap="round"/>` + arrowHead(cx + 50, by - 26 - L - (L > 0 ? 12 : -12), L > 0 ? -90 : 90, 24, '#3FAE6B') + txt(cx + 74, by - 20 - L / 2, 'v', { fs: 36, font: 'HKBlack', fill: '#3FAE6B', anchor: 'start' });
+      s += `<path d="M${cx - 50} ${by - 26} L${cx - 50} ${by + 40}" stroke="#E2483D" stroke-width="10" stroke-linecap="round"/>` + arrowHead(cx - 50, by + 52, 90, 24, '#E2483D') + txt(cx - 74, by + 26, 'g', { fs: 36, font: 'HKBlack', fill: '#E2483D', anchor: 'end' });
+    }
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" overflow="visible">${s}</svg>`;
+  };
+  // runner going once round an oval track (trail drawn): {w,h,dur,color}
+  dyn.track = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 500, cx = W / 2, cy = H / 2, rx = W / 2 - 60, ry = H / 2 - 60, k = Math.min(1, tl / (o.dur || 3));
+    const P = a => [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
+    const a0 = Math.PI / 2;       // start at bottom centre
+    let d = '';
+    for (let i = 0; i <= 80; i++) { const [x, y] = P(a0 - 2 * Math.PI * k * i / 80); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    const [bx, by] = P(a0 - 2 * Math.PI * k), [sx, sy] = P(a0);
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx + 40}" ry="${ry + 40}" fill="#E36B4F" stroke="${INK}" stroke-width="6"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx - 40}" ry="${ry - 40}" fill="#6CC28A" stroke="${INK}" stroke-width="6"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/>
+      <path d="M${sx} ${sy - 44} L${sx} ${sy + 44}" stroke="#fff" stroke-width="10"/>
+      <path d="${d}" fill="none" stroke="${o.color || '#FFD84D'}" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="${bx}" cy="${by}" r="24" fill="#4A6FD8" stroke="${INK}" stroke-width="6"/></svg>`;
   };
   window.PHY = { dyn, graphParts };
 })();

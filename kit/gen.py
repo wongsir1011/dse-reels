@@ -24,6 +24,10 @@ def G(gx, gy, gw, /, **opt):                                   # data graph (sta
     keys = {'at', 'to', 'k', 'r', 'm', 'mv', 'z', 'dur', 'out', 'ok', 's', 'id', 'keep', 'style', 'draw', 'drawDelay'}
     return dict(t='art', art='graph', x=gx, y=gy, w=gw, opt={k: v for k, v in opt.items() if k not in keys}, **{k: v for k, v in opt.items() if k in keys})
 
+def D(dx, dy, dw, /, **opt):                                  # free-form diagram (pixel coords inside, viewBox w×h)
+    keys = {'at', 'to', 'k', 'r', 'm', 'mv', 'z', 'dur', 'out', 'ok', 's', 'id', 'keep', 'style'}
+    return dict(t='art', art='diagram', x=dx, y=dy, w=dw, opt={k: v for k, v in opt.items() if k not in keys}, **{k: v for k, v in opt.items() if k in keys})
+
 RUNTIME = ('at', 'to', 'k', 'r', 'm', 'mv', 'arm', 'armA', 'sw', 'dur', 'out', 'ok', 's', 'dyn', 'dopt', 'draw', 'drawDelay', 'dynDelay')
 
 def el_html(e, eid):
@@ -311,7 +315,7 @@ def narration(V):
 
 
 def main(spec):
-    ns = {'A': A, 'PER': PER, 'S': S, 'TX': TX, 'BX': BX, 'BUB': BUB, 'TEX': TEX, 'DYN': DYN, 'G': G}
+    ns = {'A': A, 'PER': PER, 'S': S, 'TX': TX, 'BX': BX, 'BUB': BUB, 'TEX': TEX, 'DYN': DYN, 'G': G, 'D': D}
     exec(Path(spec).read_text(encoding='utf-8'), ns)
     V = ns['V']
     tex_prepare(V)

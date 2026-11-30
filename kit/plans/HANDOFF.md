@@ -9,7 +9,10 @@
 | 製作工具 kit | 已測試可用：KaTeX 公式、數據圖、光線圖、電路、拋體／波動畫、MiniMax 配音 | GitHub `wongsir1011/dse-reels` → `kit/` |
 | F3《v-t 圖》試作片 | 已完成，已加封面（約 103 秒） | spec：`kit/specs/vt_graph.py`；影片要用 spec 重新生成 |
 | 出片次序 | 跟課程章節：力和運動 F1–F18 → 熱和氣體 → 波動 → 電和磁 → 放射 → 四個選修 | skill 嘅「100 條課題地圖」 |
-| 第 1–10 條劇本（F1–F10） | **已寫好，等用戶確認** | `kit/plans/scripts_F1-F10.md` |
+| 第 1–10 條劇本（F1–F10） | 用戶已確認 | `kit/plans/scripts_F1-F10.md` |
+| 第 1–10 條影片（F1–F10） | **已出片並交付（2026-12-01）**，長度 80–101 秒 | spec：`kit/specs/f01_*.py`–`f10_*.py`、`vt_graph.py` |
+| 物理網站 | 已建：GitHub `wongsir1011/dse-physics`（720×1280 壓縮版，每條約 3 MB） | 生成：`python3 kit/site/build_site.py`（改 LIST 加新片） |
+| kit 新增 | `D()` 自由向量／力圖（physics.js `diagram`）、`bus`、`truck`、DYN `vthrow`（loop 參數）、`track` | `kit/shared/physics.js`、`kit/gen.py` |
 
 ## 2. 新對話要做
 1. `add_repo wongsir1011/dse-reels`（access=push，因為要推 spec 返上去）。
@@ -32,10 +35,10 @@
 - 批量做法：一批劇本先寫好，一次過俾用戶確認，之後連續製作
 - 用戶偏好：簡潔直接、誠實評估、大改動先問、細節自己處理；用「番」唔用「返」
 
-## 4. 未決事項（要問用戶）
-- **物理網站點放**：100 條原畫質片約 1.5 GB，超過 GitHub Pages 建議嘅 1 GB 網站上限。
-  建議：開新 repo（例如 `dse-physics`），網站用另一份壓縮版（每條約 6–8 MB，總共約 700 MB）；原畫質檔另外交付俾用戶上載 IG。
-  新 repo 要用戶自己喺 github.com/new 開（Claude 冇權開 repo），開完再 add_repo。
+## 4. 下一步／未決
+- 下一批：F11–F18 劇本（力矩、功與能、能量守恆、動量、碰撞、拋體、圓周運動、萬有引力），寫好一次過俾用戶確認。
+- 網站：新片出咗之後 clone `dse-physics`，喺 `kit/site/build_site.py` 嘅 LIST 加一行，跑完 commit + push。GitHub Pages 要用戶喺 repo Settings → Pages 開（main / root）。
+- 實測：estimate 時長 × 約 1.08 ≈ 真實時長；想 90 秒以上，estimate 要 ≥ 84 秒（F7、F8 約 80 秒，偏短）。
 - 文言網站 `wongsir1011.github.io/dse-reels/` 嘅 GitHub Pages 用戶有冇開咗，未確認。
 
 ## 5. 已知坑

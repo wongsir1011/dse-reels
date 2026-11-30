@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一條片睇明 DSE 物理</title>
+<meta name="description" content="2027 HKDSE 物理溫習短片：每條 90 秒左右，廣東話旁白、截圖溫書字卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+/* 跟片入面一致：天藍到奶黃漸變、紅 #E2483D、墨紫 #2B2140、黏土卡片 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#E4F3FF,#141127);--bg2:light-dark(#FFF3C4,#1E1838);
+  --ink:light-dark(#2B2140,#F4EEFF);--muted:light-dark(#5A5170,#B9AED6);
+  --card:light-dark(#FFFFFF,#2A2148);--edge:light-dark(#2B2140,#0B0716);
+  --red:#E2483D;--green:#3FAE6B;--blue:#4A6FD8;--yellow:#FFD84D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;
+  background:linear-gradient(180deg,var(--bg),var(--bg2)) fixed}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:4px 12px;border-radius:999px;
+  border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);transform:rotate(-2deg)}
+h1{font:900 clamp(32px,6vw,52px)/1.05 "Noto Sans TC",sans-serif;margin:14px 0 8px;text-wrap:balance}
+h1 em{font-style:normal;font-family:"Noto Serif TC",serif;color:var(--red)}
+.lead{margin:0;color:var(--muted);font-size:17px;max-width:720px}
+.prog{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700;font-size:14px}
+.bar{flex:0 1 260px;height:14px;border:3px solid var(--edge);border-radius:999px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#9BE07A)}
+h2.ch{font:900 24px/1.2 "Noto Sans TC",sans-serif;margin:8px 0 18px;display:flex;align-items:center;gap:10px}
+h2.ch span{background:var(--blue);color:#fff;border:3px solid var(--edge);border-radius:999px;padding:2px 14px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;list-style:none;margin:0 0 36px;padding:0}
+.card{background:var(--card);border:4px solid var(--edge);border-radius:24px;box-shadow:0 8px 0 var(--edge);overflow:hidden;display:flex;flex-direction:column}
+.poster{position:relative;aspect-ratio:9/16;background:#000;border:0;padding:0;cursor:pointer;display:block;width:100%}
+.poster img,.poster video{width:100%;height:100%;object-fit:cover;display:block}
+.poster .play{position:absolute;left:50%;bottom:16%;translate:-50% 0;width:64px;height:64px;border-radius:50%;background:var(--red);
+  border:4px solid #2B2140;box-shadow:0 5px 0 #2B2140;display:grid;place-items:center;transition:transform .15s}
+.poster:hover .play,.poster:focus-visible .play{transform:scale(1.08)}
+.poster .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.no{position:absolute;top:10px;left:10px;background:#2B2140;color:var(--yellow);font-weight:900;font-size:14px;padding:2px 10px;border-radius:999px}
+.meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta h3{margin:0;font:900 21px/1.2 "Noto Serif TC",serif;text-wrap:balance}
+.meta .by{margin:0;color:var(--muted);font-size:14px}
+.meta .facts{margin:0;font-size:13px;color:var(--muted);white-space:nowrap}
+.dl{margin-top:auto;min-height:44px;display:grid;place-items:center;text-decoration:none;border:3px solid var(--edge);border-radius:14px;background:var(--green);color:#fff;
+  font:700 16px "Noto Sans TC",sans-serif;box-shadow:0 4px 0 var(--edge)}
+.dl:hover{filter:brightness(1.06)}.dl:active{translate:0 3px;box-shadow:0 1px 0 var(--edge)}
+.dl:focus-visible,.poster:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.note{background:var(--card);border:4px solid var(--edge);border-radius:20px;padding:18px 22px;box-shadow:0 6px 0 var(--edge);max-width:760px}
+.note h3{margin:0 0 6px;font-size:18px}.note p{margin:6px 0;color:var(--muted)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.meta{padding:10px 12px 12px}.meta h3{font-size:17px}
+  .poster .play{width:52px;height:52px}.card{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <span class="tag">2027 HKDSE 物理</span>
+  <h1>一條片睇明 <em>DSE 物理</em></h1>
+  <p class="lead">每條片 90 秒左右：廣東話旁白、中英術語、真實數據畫嘅圖表，每部分完結有「截圖溫書」字卡。撳封面即睇，撳「下載影片」存落裝置。</p>
+  <div class="prog"><div class="bar"><i style="width:%COUNT%%"></i></div><span style="white-space:nowrap">已出 %COUNT% / 100 條</span></div>
+</header>
+<main class="band" id="main"></main>
+<section class="band">
+  <div class="note">
+    <h3>點樣用</h3>
+    <p>網站版係 720×1280 壓縮版，方便手機睇同下載。內容跟現行《物理課程及評估指引（中四至中六）》。</p>
+    <p>出片次序：力和運動 → 熱和氣體 → 波動 → 電和磁 → 放射現象和核能 → 四個選修。</p>
+  </div>
+</section>
+<script>
+{
+const VIDS=/*VIDS*/;
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const main=document.getElementById("main");
+const chs=[...new Set(VIDS.map(v=>v.ch))];
+main.innerHTML=chs.map(ch=>{const vs=VIDS.filter(v=>v.ch===ch);return `<h2 class="ch">${ch}<span>${vs.length} 條</span></h2>
+<ul class="grid">${vs.map(v=>`<li class="card">
+  <button class="poster" data-n="${v.n}" aria-label="播放《${v.title}》">
+    <img src="v/${v.file}.jpg" alt="《${v.title}》封面" loading="lazy"><span class="no">${v.code}</span><span class="play"></span></button>
+  <div class="meta"><h3>${v.title}</h3><p class="by">${v.fmt}</p><p class="facts">${mmss(v.dur)}　·　${v.mb} MB</p>
+  <a class="dl" href="v/${v.file}.mp4" download="${v.title}.mp4">下載影片</a></div></li>`).join("")}</ul>`}).join("");
+main.addEventListener("click",e=>{
+  const p=e.target.closest(".poster");
+  if(p&&!p.querySelector("video")){
+    const v=VIDS.find(x=>x.n==p.dataset.n);
+    main.querySelectorAll(".poster video").forEach(x=>x.pause());
+    const vid=document.createElement("video");
+    vid.src=`v/${v.file}.mp4`;vid.controls=true;vid.playsInline=true;vid.poster=`v/${v.file}.jpg`;
+    p.replaceChildren(vid);vid.play().catch(()=>{});
+  }
+});
+}
+</script>
+</body>
+</html>
