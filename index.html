@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一條片睇明 DSE 文言</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫書 IG Reel 系列嘅下載櫃位，活潑但清楚
+   IDEA: 一套「截圖溫書」字卡，每張卡就係一條片
+   PICTURE: 12 張直版封面排成卡牌牆，撳封面即播
+   COLOUR and TYPE: 片入面嘅奶黃放射底、紅 #E2483D、墨紫 #2B2140；Noto Serif TC 900 做篇目，Noto Sans TC 做內文
+   LAYOUT: 細標題 → 卡牌牆（手機兩欄）→ 用法同字幕說明 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFF4C9,#17122A);--bg2:light-dark(#FFE27A,#241C40);
+  --ink:light-dark(#2B2140,#F4EEFF);--muted:light-dark(#5A5170,#B9AED6);
+  --card:light-dark(#FFFFFF,#2A2148);--edge:light-dark(#2B2140,#0B0716);
+  --red:#E2483D;--green:#3FAE6B;--blue:#4A6FD8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;
+  background:repeating-conic-gradient(from 0deg at 50% -10%,var(--bg) 0deg 9deg,var(--bg2) 9deg 18deg) fixed,var(--bg)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:4px 12px;border-radius:999px;
+  border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);transform:rotate(-2deg)}
+h1{font:900 clamp(32px,6vw,52px)/1.05 "Noto Sans TC",sans-serif;margin:14px 0 8px;text-wrap:balance}
+h1 em{font-style:normal;font-family:"Noto Serif TC",serif}
+.lead{margin:0;color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.card{background:var(--card);border:4px solid var(--edge);border-radius:24px;box-shadow:0 8px 0 var(--edge);overflow:hidden;display:flex;flex-direction:column}
+.poster{position:relative;aspect-ratio:9/16;background:#000;border:0;padding:0;cursor:pointer;display:block;width:100%}
+.poster img,.poster video{width:100%;height:100%;object-fit:cover;display:block}
+.poster .play{position:absolute;left:50%;bottom:16%;translate:-50% 0;width:64px;height:64px;border-radius:50%;background:var(--red);
+  border:4px solid #2B2140;box-shadow:0 5px 0 #2B2140;display:grid;place-items:center;transition:transform .15s}
+.poster:hover .play,.poster:focus-visible .play{transform:scale(1.08)}
+.poster .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.no{position:absolute;top:10px;left:10px;background:#2B2140;color:#FFD84D;font-weight:900;font-size:14px;padding:2px 10px;border-radius:999px}
+.meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta h2{margin:0;font:900 22px/1.2 "Noto Serif TC",serif;text-wrap:balance}
+.meta .by{margin:0;color:var(--muted);font-size:14px}
+.meta .facts{margin:0;font-size:13px;color:var(--muted);white-space:nowrap}
+.dl{margin-top:auto;min-height:44px;display:grid;place-items:center;text-decoration:none;border:3px solid var(--edge);border-radius:14px;background:var(--green);color:#fff;
+  font:700 16px "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--edge)}
+.dl:hover{filter:brightness(1.06)}.dl:active{translate:0 3px;box-shadow:0 1px 0 var(--edge)}
+.dl:focus-visible,.poster:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.dl[disabled]{background:#8E96A8;cursor:default}
+.dl.ok{background:var(--blue)}.dl.err{background:var(--red)}
+.note{background:var(--card);border:4px solid var(--edge);border-radius:20px;padding:18px 22px;box-shadow:0 6px 0 var(--edge);max-width:760px}
+.note h3{margin:0 0 6px;font-size:18px}.note p{margin:6px 0;color:var(--muted)}
+#status{min-height:1.5em;margin:14px 0 0;font-weight:700;color:var(--red)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.meta{padding:10px 12px 12px}.meta h2{font-size:18px}
+  .poster .play{width:52px;height:52px}.card{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <span class="tag">DSE 指定文言</span>
+  <h1>一條片睇明 <em>12 篇範文</em></h1>
+  <p class="lead">每條片 1½ 至 2 分鐘：三幕小劇場、廣東話旁白、截圖溫書字卡。撳封面即睇，撳「下載影片」存落裝置，檔名就係篇目名稱。</p>
+  </header>
+<main class="band">
+  <ul class="grid" id="grid"></ul>
+</main>
+<section class="band">
+  <div class="note">
+    <h3>點樣用</h3>
+    <p>影片係 1080×1920 直版 MP4，可以直接上載 IG Reels。</p>
+    <p>每條片約 13 至 19 MB，建議用 Wi-Fi 下載。iPhone 下載後喺「檔案」App 嘅「下載項目」搵到。</p>
+  </div>
+</section>
+<script>
+{
+const VIDS=[
+{n:1,file:"01_lunyu",title:"論仁、論孝、論君子",by:"《論語》",dur:89,mb:12.9},
+{n:2,file:"02_yuwo",title:"魚我所欲也",by:"《孟子》",dur:97,mb:13.3},
+{n:3,file:"03_xiaoyao",title:"逍遙遊（節錄）",by:"《莊子》",dur:117,mb:15.7},
+{n:4,file:"04_quanxue",title:"勸學（節錄）",by:"《荀子》",dur:104,mb:14.0},
+{n:5,file:"05_lianlin",title:"廉頗藺相如列傳（節錄）",by:"司馬遷《史記》",dur:120,mb:15.6},
+{n:6,file:"06_chushibiao",title:"出師表",by:"諸葛亮",dur:114,mb:15.9},
+{n:7,file:"07_shishuo",title:"師說",by:"韓愈",dur:100,mb:13.3},
+{n:8,file:"08_xishan",title:"始得西山宴遊記",by:"柳宗元",dur:99,mb:17.5},
+{n:9,file:"09_yueyanglou",title:"岳陽樓記",by:"范仲淹",dur:101,mb:16.6},
+{n:10,file:"10_liuguolun",title:"六國論",by:"蘇洵",dur:102,mb:18.8},
+{n:11,file:"11_tangshi",title:"唐詩三首",by:"王維・李白・杜甫",dur:115,mb:15.2},
+{n:12,file:"12_songci",title:"宋詞三首",by:"蘇軾・李清照・辛棄疾",dur:110,mb:15.2}];
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const grid=document.getElementById("grid"),status=document.getElementById("status");
+grid.innerHTML=VIDS.map(v=>`<li class="card">
+  <button class="poster" id="p${v.n}" data-n="${v.n}" aria-label="播放《${v.title}》">
+    <img src="v/${v.file}.jpg" alt="《${v.title}》封面" loading="lazy"><span class="no">${String(v.n).padStart(2,"0")}</span><span class="play"></span></button>
+  <div class="meta"><h2>${v.title}</h2><p class="by">${v.by}</p><p class="facts">${mmss(v.dur)}　·　${v.mb} MB</p>
+  <a class="dl" id="d${v.n}" href="v/${v.file}.mp4" download="${v.title}.mp4">下載影片</a></div></li>`).join("");
+const byN=n=>VIDS.find(v=>v.n==n);
+grid.addEventListener("click",e=>{
+  const p=e.target.closest(".poster");
+  if(p&&!p.querySelector("video")){
+    const v=byN(p.dataset.n);
+    grid.querySelectorAll(".poster video").forEach(x=>{x.pause()});
+    const vid=document.createElement("video");
+    vid.src=`v/${v.file}.mp4`;vid.controls=true;vid.playsInline=true;vid.poster=`v/${v.file}.jpg`;
+    p.replaceChildren(vid);vid.play().catch(()=>{});return;
+  }
+});
+}
+</script>
+</body>
+</html>
