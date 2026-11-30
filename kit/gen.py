@@ -201,6 +201,7 @@ def opening_scene(V):
     els_html, beats = render_els(O['beats'], 'c-0.15')
     l2 = f"《{V['title']}》"
     l2fs = O.get('title_fs', 104 if len(l2) <= 7 else max(56, int(980 / len(l2))))
+    cfs = min(150, int(860 / max(1, len(l2))))
     circles = ''.join(f"""<div id="a{k + 1}" class="abs act" style="left:{int(40 + k * (size + gap)) if n > 1 else 375}px;top:{720 + (290 - size) // 2}px;width:{size}px;height:{size}px;background:radial-gradient(circle at 35% 30%,{c[0]},{c[1]} 55%,{c[2]})"><small>{a.get('label', '第' + CN[k] + '部分')}</small><b style="font-size:{actname(a)[1]}px">{actname(a)[0]}</b></div>"""
                       for k, (a, c) in enumerate(zip(acts, ACT_COLORS4)))
     css = f"""#ttl {{ left: 0; right: 0; top: 320px; text-align: center; }}
@@ -211,6 +212,16 @@ def opening_scene(V):
          display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }}
   .act small {{ font-family: HKBlack; font-size: 34px; }}
   .act b {{ font-family: HKSerif; font-weight: normal; line-height: 1.1; padding: 0 16px; }}
+  #cover {{ position: absolute; inset: 0; z-index: 90; background: {O['bg']}; }}
+  #cover .cv {{ position: absolute; left: 70px; right: 70px; top: 360px; height: 980px; border-radius: 56px; background: linear-gradient(160deg,#FFFFFF,#FFF6D6);
+               border: 10px solid #2B2140; box-shadow: 0 18px 0 #2B2140, 0 34px 40px rgba(40,30,80,.3); text-align: center; }}
+  #cover .ch {{ display: inline-block; margin-top: 80px; font-family: HKBlack; font-size: 52px; color: #fff; background: #4A6FD8; border: 6px solid #2B2140; border-radius: 999px; padding: 6px 34px; }}
+  #cover .c1 {{ font-family: HKBlack; font-size: 112px; color: #2B2140; margin-top: 60px; }}
+  #cover .c2 {{ font-family: HKSerif; font-size: {cfs}px; color: #E2483D; text-shadow: 0 8px 0 #2B2140; line-height: 1.15; margin: 20px 40px 0; }}
+  #cover .c3 {{ font-family: HKBold; font-size: 50px; color: #5A5170; margin-top: 64px; }}
+  #cover .bdg {{ position: absolute; right: 60px; top: 280px; font-size: 54px; background: #E2483D; color: #fff; transform: rotate(6deg); }}
+  #cover .chips {{ display: flex; justify-content: center; gap: 22px; margin-top: 60px; }}
+  #cover .chips span {{ font-family: HKBlack; font-size: 52px; color: #fff; border: 6px solid #2B2140; border-radius: 26px; padding: 10px 26px; box-shadow: 0 8px 0 #2B2140; }}
   {O.get('css', '')}"""
     html = HEAD.format(title=f"開場｜一條片睇明{V['title']}", css=css, sid='s0', bg=O['bg'], wipe='#2B2140')
     html += f"""  {deco(O.get('deco', ['rays', 'ground']))}
@@ -218,11 +229,14 @@ def opening_scene(V):
   <div id="ttl" class="abs"><div class="l1">{O.get('l1', '一條片睇明')}</div><div class="l2">{l2}</div></div>
   <div id="dse" class="abs sticker">{V.get('badge', 'DSE 物理')}</div>
   {circles}
-  <div id="sub"></div>
-  <div id="wipe"></div>"""
+  <div id="cover"><div class="cv"><div class="ch">{V.get('src', '')}</div><div class="c1">一條片睇明</div><div class="c2">《{V['title']}》</div>
+    <div class="chips">{''.join(f'<span style="background:{c[1]}">{a.get("short", a["tag"])}</span>' for a, c in zip(acts, ACT_COLORS4))}</div>
+    <div class="c3">{O.get('cover_sub', V.get('cover_sub', '90 秒溫晒重點'))}</div></div><div class="abs sticker bdg">{V.get('badge', 'DSE 物理')}</div></div>
+  <div id="sub"></div>"""
     js = """
 const _x = window.extra;
-window.extra = function (t, C) { _x(t, C); const { $, vis, bob } = U;
+window.extra = function (t, C) { _x(t, C); const { $, vis, bob, p } = U;
+  const cv = $('#cover'), kq = p(t, C.a.s - 0.15, 0.45); cv.style.opacity = 1 - kq; cv.style.transform = `scale(${1 + kq * 0.08})`; cv.style.visibility = kq >= 1 ? 'hidden' : 'visible';
   vis($('#ttl'), t, C.c.s - 0.1, Infinity, { kind: 'zoom', dur: 0.5 });
   vis($('#dse'), t, C.c.s + 0.3, Infinity, { kind: 'slam', r: 7, dur: 0.35 });
   document.querySelectorAll('.act').forEach((el, i) => vis(el, t, C.c.s + 0.4 + i * 0.22, Infinity, { kind: 'pop', y: bob(t, 1.5, 8, i) }));
@@ -282,7 +296,8 @@ window.extra = function (t, C) { _x(t, C); const { $, vis, bob, p } = U;
 PHY_SAY = {'≈': '大約', '×': '乘', '⁻¹': '', }
 def narration(V):
     N = {'tts': 'minimax', 'fps': 30, 'gap': 0.25}
-    sc = [{'id': 's0', 'file': '00_opening.html', 'lead': 0.7, 'tail': 0.3, 'cues': V['opening']['cues']}]
+    sc = [{'id': 's0', 'file': '00_opening.html', 'lead': 0.2, 'tail': 0.3,
+           'cues': [{'id': 'cover', 'hold': V['opening'].get('cover_hold', 1.8)}] + V['opening']['cues']}]
     for i, a in enumerate(V['acts'], 1):
         cues = list(a['cues']) + ([{'id': 'card', 'hold': 2.8, 'ding': True}] if 'card' in a else [])
         sc.append({'id': f's{i}', 'file': f"0{i}_{a['file']}.html", 'lead': 0.5, 'tail': 0.25, 'cues': cues})

@@ -446,7 +446,9 @@ def main():
         run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(wav),
              "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
              "-shortest", "-movflags", "+faststart", str(ROOT / "final.mp4")])
-        print("完成：final.mp4 + final.srt")
+        # IG cover: a frame from the title cover at the very start
+        run(["ffmpeg", "-y", "-v", "error", "-ss", "1.0", "-i", str(ROOT / "final.mp4"), "-frames:v", "1", "-q:v", "2", str(ROOT / "cover.jpg")])
+        print("完成：final.mp4 + final.srt + cover.jpg")
     else:
         shutil.copy(silent, ROOT / "preview_silent.mp4")
         print("完成：preview_silent.mp4 + preview.srt（無聲預覽）")

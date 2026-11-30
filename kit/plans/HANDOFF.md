@@ -7,7 +7,7 @@
 |---|---|---|
 | `dse-physics-reel` skill | 已寫好（課題地圖、8 款格式、旁白規則、流程） | claude.ai 技能 |
 | 製作工具 kit | 已測試可用：KaTeX 公式、數據圖、光線圖、電路、拋體／波動畫、MiniMax 配音 | GitHub `wongsir1011/dse-reels` → `kit/` |
-| F3《v-t 圖》試作片 | 已完成（101 秒） | spec：`kit/specs/vt_graph.py`；影片要用 spec 重新生成 |
+| F3《v-t 圖》試作片 | 已完成，已加封面（約 103 秒） | spec：`kit/specs/vt_graph.py`；影片要用 spec 重新生成 |
 | 出片次序 | 跟課程章節：力和運動 F1–F18 → 熱和氣體 → 波動 → 電和磁 → 放射 → 四個選修 | skill 嘅「100 條課題地圖」 |
 | 第 1–10 條劇本（F1–F10） | **已寫好，等用戶確認** | `kit/plans/scripts_F1-F10.md` |
 
@@ -21,7 +21,7 @@
    ```
 3. 請用戶重新提供 MiniMax API key（國際版），寫入 `kit/.env` 嘅 `MM_KEY=`，`chmod 600`。唔好 print、唔好 commit（.gitignore 已排除 .env）。
 4. 用戶確認 `scripts_F1-F10.md`（或者提出修改）後，逐條寫 spec 去 `kit/specs/`（參考 `vt_graph.py`），生成 → `make_fonts.py` → 估時 → `qa.py` 睇版面 → `build.py` 配音出片 → `check.py video` 抽格 → 交付。
-5. 每做完一條：影片以課題名命名（例如 `標量與向量.mp4`）並 SendUserFile；spec 推返上 GitHub（`git -c push.negotiate=true push`）。
+5. 每做完一條：影片以課題名命名（例如 `標量與向量.mp4`），連同 `cover.jpg`（IG 封面）一齊 SendUserFile；spec 推返上 GitHub（`git -c push.negotiate=true push`）。
 
 ## 3. 規格（用戶已確認）
 - 2027 HKDSE 物理現行課程（唔用 2026 年 6 月諮詢稿）
