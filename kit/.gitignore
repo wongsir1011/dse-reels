@@ -1,0 +1,6 @@
+.env
+node_modules/
+fonts/*.woff2
+shared/katex/
+build/
+__pycache__/
