@@ -1,0 +1,151 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "W1",
+   "file": "橫波與縱波.mp4",
+   "title": "橫波與縱波｜同一條彈簧，兩種波？｜一條片睇明 DSE 物理 W1",
+   "description": "同一條彈簧，兩種波？\n一條片睇明《橫波與縱波》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 橫波：振動 ⊥ 傳播——波峰、波谷；光、水面波\n2. 縱波：振動 ∥ 傳播——密部、疏部；聲波\n3. 波傳遞能量——粒子只喺原位振動\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "橫波與縱波",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W2",
+   "file": "位移圖：距離 vs 時間.mp4",
+   "title": "位移圖：距離 vs 時間｜一模一樣嘅圖，讀出唔同嘢？｜一條片睇明 DSE 物理 W2",
+   "description": "一模一樣嘅圖，讀出唔同嘢？\n一條片睇明《位移圖：距離 vs 時間》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 位移-距離圖：λ——同一刻嘅相片；λ = 0.40 m\n2. 位移-時間圖：T——一粒粒子嘅錄影；T = 0.50 s\n3. 粒子點郁：推前少少——波向右：峰前 ↑、峰後 ↓\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "位移圖：距離 vs 時間",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W3",
+   "file": "波速、反射與折射.mp4",
+   "title": "波速、反射與折射｜入淺水，邊個量變？｜一條片睇明 DSE 物理 W3",
+   "description": "入淺水，邊個量變？\n一條片睇明《波速、反射與折射》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. v = fλ——340 ÷ 680 = 0.50 m\n2. 反射：全部不變——i = r\n3. 折射：f 不變——v、λ 一齊變；入淺水向法線偏\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "波速、反射與折射",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W4",
+   "file": "衍射.mp4",
+   "title": "衍射｜聽到講嘢，見唔到人？｜一條片睇明 DSE 物理 W4",
+   "description": "聽到講嘢，見唔到人？\n一條片睇明《衍射》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 衍射：穿過縫、繞過邊緣散開——所有波都會衍射\n2. 縫闊 ≈ λ：最明顯——縫越窄、λ 越長，散得越開\n3. v、f、λ 不變——聲波 λ ≈ 1 m；光 ≈ 5 × 10⁻⁷ m\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "衍射",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W5",
+   "file": "干涉與路程差.mp4",
+   "title": "干涉與路程差｜兩個喇叭，點解忽大忽細？｜一條片睇明 DSE 物理 W5",
+   "description": "兩個喇叭，點解忽大忽細？\n一條片睇明《干涉與路程差》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 睇路程差——先計 λ = v ÷ f\n2. nλ：相長；(n + ½)λ：相消——同相波源\n3. 要相干；反相就倒轉——f 相同、相位差固定\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "干涉與路程差",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W6",
+   "file": "駐波.mp4",
+   "title": "駐波｜結他弦點解有啲點唔郁？｜一條片睇明 DSE 物理 W6",
+   "description": "結他弦點解有啲點唔郁？\n一條片睇明《駐波》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 兩列方向相反嘅相同波疊加——入射波 ＋ 反射波\n2. 相鄰波節 ＝ λ ÷ 2——1.2 m 弦基音：λ = 2.4 m，f = 20 Hz\n3. 駐波冇淨能量傳遞——振幅逐點唔同；節間同相\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "駐波",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W7",
+   "file": "電磁波譜.mp4",
+   "title": "電磁波譜｜手機到 X 光係同一種波？｜一條片睇明 DSE 物理 W7",
+   "description": "手機到 X 光係同一種波？\n一條片睇明《電磁波譜》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 橫波，真空速度一樣——c = 3.00 × 10⁸ m s⁻¹\n2. 次序：波長長 → 短——無線電 → 微波 → 紅外 → 可見 → 紫外 → X → γ\n3. 波長 ↓ → 頻率、能量 ↑——λ = c ÷ f\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "電磁波譜",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W8",
+   "file": "光的反射與平面鏡.mp4",
+   "title": "光的反射與平面鏡｜救護車啲字點解倒轉寫？｜一條片睇明 DSE 物理 W8",
+   "description": "救護車啲字點解倒轉寫？\n一條片睇明《光的反射與平面鏡》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. i = r，由法線度——入射線、反射線、法線同一平面\n2. 虛像、正立、同大、左右倒轉——救護車字倒轉寫\n3. 像距 ＝ 物距——人同像距離 = 2 × 物距\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "光的反射與平面鏡",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

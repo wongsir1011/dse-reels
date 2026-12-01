@@ -33,6 +33,14 @@ LIST = [  # n, slug, title, code, format, chapter
  (24, 'h06_heating_curve', '加熱與冷卻曲線', 'H6', '圖像判讀', '熱和氣體'),
  (25, 'h07_gas_laws', '氣體定律', 'H7', '公式拆解', '熱和氣體'),
  (26, 'h08_kinetic_theory', '分子運動論', 'H8', '概念三幕', '熱和氣體'),
+ (27, 'w01_trans_long', '橫波與縱波', 'W1', '比較對決', '波動'),
+ (28, 'w02_wave_graphs', '位移圖：距離 vs 時間', 'W2', '圖像判讀', '波動'),
+ (29, 'w03_v_f_lambda', '波速、反射與折射', 'W3', '公式拆解', '波動'),
+ (30, 'w04_diffraction', '衍射', 'W4', '概念三幕', '波動'),
+ (31, 'w05_interference', '干涉與路程差', 'W5', '60 秒例題', '波動'),
+ (32, 'w06_standing', '駐波', 'W6', '概念三幕', '波動'),
+ (33, 'w07_em_spectrum', '電磁波譜', 'W7', '概念三幕', '波動'),
+ (34, 'w08_plane_mirror', '光的反射與平面鏡', 'W8', '概念三幕', '波動'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []

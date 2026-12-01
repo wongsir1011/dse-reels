@@ -406,5 +406,102 @@
     }
     el.innerHTML = svgWrap(W, H, s);
   };
+  // particle wave: a row of particles, y = A sin(2π(x/λ − f t)) for transverse; x-displacement for longitudinal
+  //   {w,h,kind:'trans'|'long', n, A, lambda, f, mark(index of red particle), lines(bool rest lines), labels(bool crest/trough or C/R)}
+  dyn.pwave = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 360, n = o.n || 24, A = o.A || 60, lam = o.lambda || 320, f = o.f || 0.5, cy = H / 2;
+    const ph = x => 2 * Math.PI * (x / lam - f * tl), gap = (W - 60) / (n - 1);
+    let s = '';
+    if (o.kind === 'long') {
+      for (let i = 0; i < n; i++) {
+        const x0 = 30 + i * gap, x = x0 - A * Math.sin(ph(x0)), red = i === o.mark;
+        if (o.lines !== false) s += `<path d="M${x0} ${cy + 70} L${x0} ${cy + 84}" stroke="#8E96A8" stroke-width="3"/>`;
+        s += `<path d="M${x} ${cy - 60} L${x} ${cy + 60}" stroke="${red ? '#E2483D' : '#4A6FD8'}" stroke-width="${red ? 12 : 8}" stroke-linecap="round"/>`;
+      }
+      if (o.labels) {   // compression where displacement gradient most negative: −A·2π/λ·cos(ph)·(−1)… find densest spots numerically
+        for (let x0 = 30; x0 < W - 30; x0 += 4) {
+          const d1 = Math.cos(ph(x0)), d0 = Math.cos(ph(x0 - 4)), d2 = Math.cos(ph(x0 + 4));
+          if (d1 > d0 && d1 >= d2 && d1 > 0.98) s += lbl(x0 - A * Math.sin(ph(x0)), cy - 80, '密', '#E2483D', 36);
+          if (d1 < d0 && d1 <= d2 && d1 < -0.98) s += lbl(x0 - A * Math.sin(ph(x0)), cy - 80, '疏', '#2C4594', 36);
+        }
+      }
+    } else {
+      s += `<path d="M10 ${cy} L${W - 10} ${cy}" stroke="#8E96A8" stroke-width="3" stroke-dasharray="10 8"/>`;
+      let d = ''; for (let x = 10; x <= W - 10; x += 6) d += (x > 10 ? 'L' : 'M') + x + ' ' + (cy - A * Math.sin(ph(x))).toFixed(1);
+      s += `<path d="${d}" fill="none" stroke="#C9D3F0" stroke-width="5"/>`;
+      for (let i = 0; i < n; i++) {
+        const x = 30 + i * gap, y = cy - A * Math.sin(ph(x)), red = i === o.mark;
+        if (red) s += `<path d="M${x} ${cy - A - 18} L${x} ${cy + A + 18}" stroke="#E2483D" stroke-width="3" stroke-dasharray="6 6"/>`;
+        s += `<circle cx="${x}" cy="${y.toFixed(1)}" r="${red ? 18 : 13}" fill="${red ? '#E2483D' : '#4A6FD8'}" stroke="${INK}" stroke-width="4"/>`;
+      }
+      if (o.labels) for (let x = 30; x < W - 30; x += 3) {
+        const v = Math.sin(ph(x)), vp = Math.sin(ph(x - 3)), vn = Math.sin(ph(x + 3));
+        if (v >= vp && v >= vn && v > 0.99) s += lbl(x, cy - A - 30, '波峰', '#E2483D', 34);
+        if (v <= vp && v <= vn && v < -0.99) s += lbl(x, cy + A + 56, '波谷', '#2C4594', 34);
+      }
+    }
+    if (o.arrow !== false) s += vArrow(W - 200, 26, W - 40, 26, '#3FAE6B', 8) + lbl(W - 260, 38, '傳播', '#2B7A4B', 30);
+    el.innerHTML = svgWrap(W, H, s);
+  };
+
+  // standing wave on a string fixed at both ends: y = 2A sin(kx) cos(ωt); optional component travelling waves
+  //   {w,h,A,loops(harmonic),f,parts(bool),labels(bool N/A),ghost(bool envelope)}
+  dyn.standing = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 360, A = o.A || 60, m = o.loops || 1, f = o.f || 0.6, cy = H / 2, L = W - 60, x0 = 30;
+    const k = Math.PI * m / L, w = 2 * Math.PI * f;
+    const path = fn => { let d = ''; for (let i = 0; i <= 180; i++) { const x = L * i / 180; d += (i ? 'L' : 'M') + (x0 + x).toFixed(1) + ' ' + (cy - fn(x)).toFixed(1); } return d; };
+    let s = `<path d="M${x0} ${cy} L${x0 + L} ${cy}" stroke="#8E96A8" stroke-width="3" stroke-dasharray="10 8"/>`;
+    if (o.ghost !== false) s += `<path d="${path(x => 2 * A * Math.sin(k * x))}" fill="none" stroke="#C9D3F0" stroke-width="4" stroke-dasharray="8 8"/><path d="${path(x => -2 * A * Math.sin(k * x))}" fill="none" stroke="#C9D3F0" stroke-width="4" stroke-dasharray="8 8"/>`;
+    if (o.parts) {
+      s += `<path d="${path(x => A * Math.sin(k * x - w * tl))}" fill="none" stroke="#E2483D" stroke-width="4" opacity=".7"/>`;
+      s += `<path d="${path(x => A * Math.sin(k * x + w * tl))}" fill="none" stroke="#3FAE6B" stroke-width="4" opacity=".7"/>`;
+    }
+    s += `<path d="${path(x => 2 * A * Math.sin(k * x) * Math.cos(w * tl))}" fill="none" stroke="#4A6FD8" stroke-width="10" stroke-linecap="round"/>`;
+    s += `<rect x="${x0 - 22}" y="${cy - 60}" width="22" height="120" fill="${INK}"/><rect x="${x0 + L}" y="${cy - 60}" width="22" height="120" fill="${INK}"/>`;
+    if (o.labels) for (let j = 0; j <= m; j++) {
+      const x = x0 + L * j / m; s += `<circle cx="${x}" cy="${cy}" r="12" fill="#FFD84D" stroke="${INK}" stroke-width="4"/>` + lbl(x, cy + 2 * A + 56, 'N', INK, 40);
+      if (j < m) { const xa = x0 + L * (j + 0.5) / m; s += lbl(xa, cy - 2 * A - 24, 'A', '#E2483D', 40); }
+    }
+    el.innerHTML = svgWrap(W, H, s);
+  };
+
+  // ripple tank, top view. {w,h, mode:'plane'|'refract'|'slit'|'two', lambda(px), lambda2(px, shallow), f, gap(px), sep(px), boundary(y), marks:[{x,y,label,color}]}
+  dyn.ripple = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 800, lam = o.lambda || 60, f = o.f || 0.8, ph = (f * tl) % 1;
+    let s = `<rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="18" fill="#D9F0FF" stroke="${INK}" stroke-width="8"/>`;
+    s += `<defs><clipPath id="rp${o.id || 0}"><rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="14"/></clipPath></defs><g clip-path="url(#rp${o.id || 0})">`;
+    const line = (x1, y1, x2, y2, c = '#2C6FB5', w = 6) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+    const mode = o.mode || 'plane';
+    if (mode === 'plane') {
+      for (let y = H - (ph * lam); y > -lam; y -= lam) s += line(20, y, W - 20, y);
+    } else if (mode === 'refract') {
+      // waves travel up; boundary y = by; shallow region above, inclined at angle (deg): fronts bend toward normal
+      const by = o.boundary || H / 2, l2 = o.lambda2 || lam * 2 / 3;
+      s += `<rect x="0" y="0" width="${W}" height="${by}" fill="#A9D8F5"/>` + line(0, by, W, by, '#5A5F73', 6);
+      for (let y = by + ((H - by) - ph * lam) % lam; y < H; y += lam) s += line(20, y, W - 20, y, '#2C6FB5', 8);
+      for (let y = by - ph * l2; y > 0; y -= l2) s += line(20, y, W - 20, y, '#2C6FB5', 8);
+    } else if (mode === 'slit') {
+      // plane waves from bottom up to a barrier at y = by with a gap; circular-ish fronts beyond (amplitude spreads more for narrow gaps)
+      const by = o.boundary || H * 0.55, g = o.gap || lam, cx = W / 2;
+      for (let y = by + ((H - by) - ph * lam) % lam; y < H; y += lam) s += line(20, y, W - 20, y);
+      const spread = Math.min(1, lam / g);       // 1 → semicircles; small → mostly straight
+      for (let r = (ph * lam) % lam; r < by + 40; r += lam) {
+        if (r < 4) continue;
+        if (spread > 0.6) s += `<path d="M${cx - r} ${by} A${r} ${r} 0 0 1 ${cx + r} ${by}" fill="none" stroke="#2C6FB5" stroke-width="6"/>`;
+        else { const half = g / 2; s += line(cx - half, by - r, cx + half, by - r) + `<path d="M${cx - half} ${by - r} q${-r * 0.35} ${r * 0.15} ${-r * 0.5} ${r * 0.5}" fill="none" stroke="#2C6FB5" stroke-width="5" opacity=".6"/><path d="M${cx + half} ${by - r} q${r * 0.35} ${r * 0.15} ${r * 0.5} ${r * 0.5}" fill="none" stroke="#2C6FB5" stroke-width="5" opacity=".6"/>`; }
+      }
+      s += `<rect x="0" y="${by - 10}" width="${cx - g / 2}" height="20" fill="${INK}"/><rect x="${cx + g / 2}" y="${by - 10}" width="${W - cx - g / 2}" height="20" fill="${INK}"/>`;
+    } else if (mode === 'two') {
+      const sep = o.sep || 200, sy = o.sy || H - 80, s1 = W / 2 - sep / 2, s2 = W / 2 + sep / 2;
+      for (let r = (ph * lam) % lam; r < H * 1.6; r += lam) {
+        if (r < 4) continue;
+        s += `<circle cx="${s1}" cy="${sy}" r="${r}" fill="none" stroke="#2C6FB5" stroke-width="4"/><circle cx="${s2}" cy="${sy}" r="${r}" fill="none" stroke="#E2483D" stroke-width="4"/>`;
+      }
+      s += `<circle cx="${s1}" cy="${sy}" r="16" fill="#2C6FB5" stroke="${INK}" stroke-width="4"/><circle cx="${s2}" cy="${sy}" r="16" fill="#E2483D" stroke="${INK}" stroke-width="4"/>`;
+    }
+    s += '</g>';
+    (o.marks || []).forEach(m => { s += `<circle cx="${m.x}" cy="${m.y}" r="16" fill="${m.color || '#FFD84D'}" stroke="${INK}" stroke-width="5"/>` + (m.label ? lbl(m.x + (m.dx || 0), m.y + (m.dy || -30), m.label, INK, 38) : ''); });
+    el.innerHTML = svgWrap(W, H, s);
+  };
   window.PHY = { dyn, graphParts };
 })();

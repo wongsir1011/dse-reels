@@ -22,6 +22,10 @@ BATCHES = {
               ('H3', 'h03_measure_shc', 'SBA 點解總係偏大？'), ('H4', 'h04_heat_transfer', '保溫瓶點樣保溫？'),
               ('H5', 'h05_latent_heat', '100 °C 之後能量去咗邊？'), ('H6', 'h06_heating_curve', '斜線同平台代表咩？'),
               ('H7', 'h07_gas_laws', '輪胎曬完點解氣壓升？'), ('H8', 'h08_kinetic_theory', '冇人推，點解有壓強？')],
+    'W1-W8': [('W1', 'w01_trans_long', '同一條彈簧，兩種波？'), ('W2', 'w02_wave_graphs', '一模一樣嘅圖，讀出唔同嘢？'),
+              ('W3', 'w03_v_f_lambda', '入淺水，邊個量變？'), ('W4', 'w04_diffraction', '聽到講嘢，見唔到人？'),
+              ('W5', 'w05_interference', '兩個喇叭，點解忽大忽細？'), ('W6', 'w06_standing', '結他弦點解有啲點唔郁？'),
+              ('W7', 'w07_em_spectrum', '手機到 X 光係同一種波？'), ('W8', 'w08_plane_mirror', '救護車啲字點解倒轉寫？')],
 }
 
 def load_specs():
