@@ -1,0 +1,185 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "F1",
+   "file": "標量與向量.mp4",
+   "title": "標量與向量｜跑一圈，位移係零？｜一條片睇明 DSE 物理 F1",
+   "description": "跑一圈，位移係零？\n一條片睇明《標量與向量》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 標量：只有大小——距離、速率、質量、時間、能量\n2. 向量：大小 ＋ 方向——位移、速度、加速度、力、動量\n3. 距離 ≠ 位移——東 3 m ＋ 北 4 m：距離 7 m，位移 5 m\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "標量與向量",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F2",
+   "file": "s-t 圖.mp4",
+   "title": "s-t 圖｜點樣一眼睇出速度？｜一條片睇明 DSE 物理 F2",
+   "description": "點樣一眼睇出速度？\n一條片睇明《s-t 圖》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 斜率 ＝ 速度——v = Δs ÷ Δt，負斜率即反方向\n2. 睇形狀——水平 ＝ 靜止；直線 ＝ 勻速；曲線 ＝ 變速\n3. 相交 ＝ 相遇——總距離 16 m ≠ 位移 0\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "s-t 圖",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F3",
+   "file": "v-t 圖.mp4",
+   "title": "v-t 圖｜斜率、面積點樣睇？｜一條片睇明 DSE 物理 F3",
+   "description": "斜率、面積點樣睇？\n一條片睇明《v-t 圖》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 斜率 ＝ 加速度——a = Δv ÷ Δt，向下斜即減速\n2. 面積 ＝ 位移——40 m + 120 m + 40 m = 200 m\n3. 避陷阱：s-t ≠ v-t——t 軸以下 ＝ 反方向；水平線 ＝ 勻速\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "v-t 圖",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F4",
+   "file": "勻加速運動方程.mp4",
+   "title": "勻加速運動方程｜四條公式點揀？｜一條片睇明 DSE 物理 F4",
+   "description": "四條公式點揀？\n一條片睇明《勻加速運動方程》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 四條方程，五個量——u、v、a、s、t\n2. 只限勻加速直線——先定正方向，反向取負\n3. 缺咩量，揀唔包含佢嘅公式——冇 t 用 v² = u² + 2as\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "勻加速運動方程",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F5",
+   "file": "自由落體與豎直拋射.mp4",
+   "title": "自由落體與豎直拋射｜最高點 a = 0？｜一條片睇明 DSE 物理 F5",
+   "description": "最高點 a = 0？\n一條片睇明《自由落體與豎直拋射》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 先定正方向，a 取負——向上為正：a = −9.81 m s⁻²\n2. 最高點：v = 0，a ≠ 0——a 一直係 9.81 m s⁻² 向下\n3. 上落時間相等——總時間 = 2u ÷ g ≈ 3.06 s\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "自由落體與豎直拋射",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F6",
+   "file": "牛頓第一定律與慣性.mp4",
+   "title": "牛頓第一定律與慣性｜巴士急煞點解向前衝？｜一條片睇明 DSE 物理 F6",
+   "description": "巴士急煞點解向前衝？\n一條片睇明《牛頓第一定律與慣性》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 淨力 ＝ 0 → 靜止或勻速——牛頓第一定律\n2. 質量越大，慣性越大——慣性：保持原本運動狀態\n3. 答題三步——原本同速 → 腳受力 → 上身慣性\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "牛頓第一定律與慣性",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F7",
+   "file": "牛頓第二定律.mp4",
+   "title": "牛頓第二定律｜F = ma 個 F 係咩力？｜一條片睇明 DSE 物理 F7",
+   "description": "F = ma 個 F 係咩力？\n一條片睇明《牛頓第二定律》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. F ＝ 淨力——F_net = ma；1 N = 1 kg m s⁻²\n2. a 方向 ＝ 淨力方向——重量 W = mg\n3. 先減摩擦力，再除質量——(10 − 4) ÷ 2 = 3 m s⁻²\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "牛頓第二定律",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F8",
+   "file": "牛頓第三定律.mp4",
+   "title": "牛頓第三定律｜作用反作用會抵消？｜一條片睇明 DSE 物理 F8",
+   "description": "作用反作用會抵消？\n一條片睇明《牛頓第三定律》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 作用反作用：不同物體——大小相等、方向相反，唔會抵消\n2. 同一物體：平衡力——書嘅 W 同 R 係平衡力\n3. 撞車：受力相等——a = F ÷ m，質量細加速度大\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "牛頓第三定律",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F9",
+   "file": "力的分解與斜面.mp4",
+   "title": "力的分解與斜面｜sin 定 cos？｜一條片睇明 DSE 物理 F9",
+   "description": "sin 定 cos？\n一條片睇明《力的分解與斜面》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 重量分解——沿斜面 ＋ 垂直斜面兩個分量\n2. 沿斜面 sin，垂直 cos——W 同斜面法線夾角 ＝ 斜面角\n3. R ≠ mg——R = mg cos θ；光滑時 a = g sin θ\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "力的分解與斜面",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F10",
+   "file": "摩擦力與自由體圖.mp4",
+   "title": "摩擦力與自由體圖｜推唔郁，摩擦力有幾大？｜一條片睇明 DSE 物理 F10",
+   "description": "推唔郁，摩擦力有幾大？\n一條片睇明《摩擦力與自由體圖》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 自由體圖：只畫物體受嘅力——箭咀由物體出發，每個力寫名\n2. 摩擦力：同相對運動相反——推唔郁：靜摩擦 ＝ 推力\n3. 勻速：淨力 ＝ 0——推力 ＝ 摩擦力；淨力 0 ≠ 冇力\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "摩擦力與自由體圖",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""由 spec 生成 YouTube 標題／描述／標籤 → videos_<batch>.json（交 upload_youtube.py 用）。
+用法：python3 youtube/make_meta.py F1-F10      （喺 kit/ 入面行；新一批就改 BATCHES）"""
+import importlib.util, json, re, sys
+from pathlib import Path
+
+KIT = Path(__file__).resolve().parent.parent
+SITE = 'https://wongsir1011.github.io/dse-physics/'
+CHAPTER = {'F': '必修「力和運動」', 'H': '必修「熱和氣體」', 'W': '必修「波動」', 'E': '必修「電和磁」', 'R': '必修「放射現象和核能」',
+           'A': '選修「天文和航天科學」', 'B': '選修「原子世界」', 'N': '選修「能量和能源的使用」', 'M': '選修「醫學物理」'}
+BATCHES = {
+    'F1-F10': [('F1', 'f01_scalar_vector', '跑一圈，位移係零？'), ('F2', 'f02_st_graph', '點樣一眼睇出速度？'),
+               ('F3', 'vt_graph', '斜率、面積點樣睇？'), ('F4', 'f04_suvat', '四條公式點揀？'),
+               ('F5', 'f05_vertical_throw', '最高點 a = 0？'), ('F6', 'f06_inertia', '巴士急煞點解向前衝？'),
+               ('F7', 'f07_newton2', 'F = ma 個 F 係咩力？'), ('F8', 'f08_newton3', '作用反作用會抵消？'),
+               ('F9', 'f09_incline', 'sin 定 cos？'), ('F10', 'f10_friction_fbd', '推唔郁，摩擦力有幾大？')],
+}
+
+def load_specs():
+    sys.argv = ['gen.py']
+    sp = importlib.util.spec_from_file_location('gen', KIT / 'gen.py'); g = importlib.util.module_from_spec(sp); sp.loader.exec_module(g)
+    return {k: getattr(g, k) for k in dir(g)}
+
+def clean(s):
+    s = re.sub('<sub>(.*?)</sub>', r'_\1', s)
+    return re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', s)).strip()
+
+def main(batch):
+    ns = load_specs(); out = []
+    for code, slug, hook in BATCHES[batch]:
+        d = dict(ns); exec((KIT / 'specs' / f'{slug}.py').read_text(encoding='utf-8'), d); V = d['V']
+        t = V['title']
+        pts = '\n'.join(f'{i}. {clean(a)}——{clean(b)}' for i, (a, b) in enumerate(V['ending']['rows'], 1))
+        desc = (f"{hook}\n一條片睇明《{t}》，2027 HKDSE 物理・{CHAPTER[code[0]]}。\n\n【三個重點】\n{pts}\n\n"
+                f"【全部影片＋下載】\n{SITE}\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts")
+        v = dict(code=code, file=f'{t}.mp4', title=f'{t}｜{hook}｜一條片睇明 DSE 物理 {code}', description=desc,
+                 tags=['DSE', 'DSE物理', 'HKDSE', 'HKDSE Physics', '物理', CHAPTER[code[0]][3:-1], t, 'DSE溫習', '一條片睇明'])
+        assert len(v['title']) <= 100 and len(v['description']) <= 5000 and sum(len(x) + 1 for x in v['tags']) <= 500, code
+        assert '<' not in v['title'] + v['description'] and '>' not in v['title'] + v['description'], code   # YouTube 唔准 < >
+        out.append(v)
+    meta = dict(playlist=dict(title='一條片睇明 DSE 物理', description=f'2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：{SITE}'),
+                defaults=dict(privacy='public', categoryId='27', language='zh-HK', madeForKids=False, syntheticMedia=False),
+                videos=out)
+    p = Path(__file__).parent / f'videos_{batch}.json'
+    p.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
+    print('→', p)
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else 'F1-F10')
