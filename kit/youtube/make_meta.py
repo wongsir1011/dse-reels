@@ -18,6 +18,10 @@ BATCHES = {
                 ('F13', 'f13_energy_conservation', '滑梯彎定直，速率一樣？'), ('F14', 'f14_momentum_impulse', '氣袋點樣救命？'),
                 ('F15', 'f15_collisions', '動量守恆，動能呢？'), ('F16', 'f16_projectile', '水平拋同直跌，邊個先落地？'),
                 ('F17', 'f17_circular_motion', '速率唔變，有冇加速度？'), ('F18', 'f18_gravitation', '太空站點解唔會跌落嚟？')],
+    'H1-H8': [('H1', 'h01_temperature_heat', '奶茶同泳池，邊個內能大？'), ('H2', 'h02_specific_heat', '點解煲水咁耐？'),
+              ('H3', 'h03_measure_shc', 'SBA 點解總係偏大？'), ('H4', 'h04_heat_transfer', '保溫瓶點樣保溫？'),
+              ('H5', 'h05_latent_heat', '100 °C 之後能量去咗邊？'), ('H6', 'h06_heating_curve', '斜線同平台代表咩？'),
+              ('H7', 'h07_gas_laws', '輪胎曬完點解氣壓升？'), ('H8', 'h08_kinetic_theory', '冇人推，點解有壓強？')],
 }
 
 def load_specs():

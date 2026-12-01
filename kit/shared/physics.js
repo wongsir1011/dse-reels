@@ -167,7 +167,7 @@
   const diagram = (o = {}) => {
     const W = o.w || 900, H = o.h || 600;
     let s = o.bare ? '' : `<rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="28" fill="#FFFDF4" stroke="${INK}" stroke-width="6"/>`;
-    const lab = (x, y, t, c, fs, anchor) => txt(x, y, t, { fs: fs || 34, font: 'HKBlack', fill: c || INK, anchor: anchor || 'middle', extra: ' stroke="#fff" stroke-width="8" paint-order="stroke"' });
+    const lab = (x, y, t, c, fs, anchor) => { const light = /^#(fff|ffffff)$/i.test(c || ''); return txt(x, y, t, { fs: fs || 34, font: 'HKBlack', fill: c || INK, anchor: anchor || 'middle', extra: ` stroke="${light ? INK : '#fff'}" stroke-width="${light ? 5 : 8}" paint-order="stroke"` }); };
     (o.items || []).forEach(it => {
       const c = it.color || '#E2483D';
       if (it.t === 'arrow') {
@@ -383,6 +383,27 @@
     s += `<g transform="translate(${sx} ${sy}) rotate(${-th * 180 / Math.PI})"><rect x="-14" y="-14" width="28" height="28" rx="4" fill="#E8E8F0" stroke="${INK}" stroke-width="4"/>
       <rect x="-52" y="-9" width="34" height="18" fill="#4A6FD8" stroke="${INK}" stroke-width="3"/><rect x="18" y="-9" width="34" height="18" fill="#4A6FD8" stroke="${INK}" stroke-width="3"/></g>`;
     if (o.label) s += lbl(sx, sy - 40, o.label, INK, 32);
+    el.innerHTML = svgWrap(W, H, s);
+  };
+  // gas / solid particles in a box: {w,h,n,speed(px/s),r,seed,color,box(bool),vib(bool: vibrate about lattice),hit(bool flash wall hits)}
+  //   positions are analytic (reflect off walls) so every frame is deterministic
+  dyn.particles = (el, tl, o) => {
+    const W = o.w || 600, H = o.h || 600, n = o.n || 24, r = o.r || 14, sp = o.speed == null ? 160 : o.speed;
+    let seed = o.seed || 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const fold = (x, lo, hi) => { const L = hi - lo, m = ((x - lo) % (2 * L) + 2 * L) % (2 * L); return lo + (m <= L ? m : 2 * L - m); };
+    let s = o.box === false ? '' : `<rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="18" fill="${o.fill || '#FFFDF4'}" stroke="${INK}" stroke-width="8"/>`;
+    const cols = Math.ceil(Math.sqrt(n * W / H)), rows = Math.ceil(n / cols);
+    for (let i = 0; i < n; i++) {
+      let x, y;
+      if (o.vib) {
+        const gx = (i % cols + 0.5) * (W - 40) / cols + 20, gy = (Math.floor(i / cols) + 0.5) * (H - 40) / rows + 20, ph = rnd() * 6.28, ph2 = rnd() * 6.28;
+        const a = sp / 40; x = gx + a * Math.sin(tl * 14 + ph); y = gy + a * Math.cos(tl * 11 + ph2);
+      } else {
+        const x0 = r + 10 + rnd() * (W - 2 * r - 20), y0 = r + 10 + rnd() * (H - 2 * r - 20), th = rnd() * 6.283, k = 0.6 + rnd() * 0.8;
+        x = fold(x0 + Math.cos(th) * sp * k * tl, r + 8, W - r - 8); y = fold(y0 + Math.sin(th) * sp * k * tl, r + 8, H - r - 8);
+      }
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${o.color || '#4A8BD8'}" stroke="${INK}" stroke-width="4"/>`;
+    }
     el.innerHTML = svgWrap(W, H, s);
   };
   window.PHY = { dyn, graphParts };

@@ -1,0 +1,151 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "H1",
+   "file": "溫度、熱與內能.mp4",
+   "title": "溫度、熱與內能｜奶茶同泳池，邊個內能大？｜一條片睇明 DSE 物理 H1",
+   "description": "奶茶同泳池，邊個內能大？\n一條片睇明《溫度、熱與內能》，2027 HKDSE 物理・必修「熱和氣體」。\n\n【三個重點】\n1. 溫度：平均動能——T（K）= θ（°C）+ 273\n2. 內能：KE ＋ PE 總和——同溫度、分子數目有關\n3. 熱：轉移緊嘅能量——高溫 → 低溫；同溫即熱平衡\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "熱和氣體",
+    "溫度、熱與內能",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "H2",
+   "file": "比熱容.mp4",
+   "title": "比熱容｜點解煲水咁耐？｜一條片睇明 DSE 物理 H2",
+   "description": "點解煲水咁耐？\n一條片睇明《比熱容》，2027 HKDSE 物理・必修「熱和氣體」。\n\n【三個重點】\n1. E = mcΔT——ΔT 用 °C 或 K 都得\n2. 比熱容 c：1 kg 升 1 °C——水 4200，鋁 900（J kg⁻¹ °C⁻¹）\n3. 熱容量 C = mc——成件物體升 1 °C，唔好撈亂\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "熱和氣體",
+    "比熱容",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "H3",
+   "file": "量度比熱容.mp4",
+   "title": "量度比熱容｜SBA 點解總係偏大？｜一條片睇明 DSE 物理 H3",
+   "description": "SBA 點解總係偏大？\n一條片睇明《量度比熱容》，2027 HKDSE 物理・必修「熱和氣體」。\n\n【三個重點】\n1. 能量 E = IVt——12 × 4.0 × 300 = 14 400 J\n2. c = E ÷ mΔT——結果 960 J kg⁻¹ °C⁻¹\n3. 熱散失 → c 偏大——隔熱、加油、記錄最高溫度\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "熱和氣體",
+    "量度比熱容",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "H4",
+   "file": "傳導、對流、輻射.mp4",
+   "title": "傳導、對流、輻射｜保溫瓶點樣保溫？｜一條片睇明 DSE 物理 H4",
+   "description": "保溫瓶點樣保溫？\n一條片睇明《傳導、對流、輻射》，2027 HKDSE 物理・必修「熱和氣體」。\n\n【三個重點】\n1. 傳導：粒子震動——金屬有自由電子，係良導體\n2. 對流：只限液體氣體——熱上升、凍下沉\n3. 輻射：唔需要介質——紅外線；暗啞黑色吸收發射最好\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "熱和氣體",
+    "傳導、對流、輻射",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "H5",
+   "file": "潛熱與物態轉變.mp4",
+   "title": "潛熱與物態轉變｜100 °C 之後能量去咗邊？｜一條片睇明 DSE 物理 H5",
+   "description": "100 °C 之後能量去咗邊？\n一條片睇明《潛熱與物態轉變》，2027 HKDSE 物理・必修「熱和氣體」。\n\n【三個重點】\n1. E = mℓ——物態轉變時溫度不變\n2. 能量 → 分子勢能——ℓv（2.26 × 10⁶）約係 ℓf 嘅 6.8 倍\n3. 分段計——mℓ ＋ mcΔT（唔好漏熔解）\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "熱和氣體",
+    "潛熱與物態轉變",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "H6",
+   "file": "加熱與冷卻曲線.mp4",
+   "title": "加熱與冷卻曲線｜斜線同平台代表咩？｜一條片睇明 DSE 物理 H6",
+   "description": "斜線同平台代表咩？\n一條片睇明《加熱與冷卻曲線》，2027 HKDSE 物理・必修「熱和氣體」。\n\n【三個重點】\n1. 斜線：斜率 = P ÷ mc——斜率大 → c 細\n2. 平台：物態轉變——越長 → ℓ 越大；Pt = mℓ\n3. 冷卻平台 ＝ 熔點——凝固時放出潛熱，固液共存\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "熱和氣體",
+    "加熱與冷卻曲線",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "H7",
+   "file": "氣體定律.mp4",
+   "title": "氣體定律｜輪胎曬完點解氣壓升？｜一條片睇明 DSE 物理 H7",
+   "description": "輪胎曬完點解氣壓升？\n一條片睇明《氣體定律》，2027 HKDSE 物理・必修「熱和氣體」。\n\n【三個重點】\n1. pV ÷ T = 常數；pV = nRT——R = 8.31 J mol⁻¹ K⁻¹\n2. T 一定用 K——θ（°C）+ 273\n3. 絕對零度 −273 °C——p–T 圖延長到 p = 0\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "熱和氣體",
+    "氣體定律",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "H8",
+   "file": "分子運動論.mp4",
+   "title": "分子運動論｜冇人推，點解有壓強？｜一條片睇明 DSE 物理 H8",
+   "description": "冇人推，點解有壓強？\n一條片睇明《分子運動論》，2027 HKDSE 物理・必修「熱和氣體」。\n\n【三個重點】\n1. 壓強：撞壁動量改變——隨機運動、彈性碰撞\n2. pV = ⅓Nm⟨c²⟩——c_rms = √⟨c²⟩\n3. 平均 KE = 3RT ÷ 2N_A——KE ∝ T；T 加倍 → c_rms × √2\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "熱和氣體",
+    "分子運動論",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

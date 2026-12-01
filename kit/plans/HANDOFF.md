@@ -1,6 +1,6 @@
 # 銜接方案：DSE 物理「一條片睇明」100 條
 
-> 新對話第一步：讀呢份檔案，再載入 `dse-physics-reel` skill。劇本：`scripts_F1-F10.md`、`scripts_F11-F18.md`。
+> 新對話第一步：讀呢份檔案，再載入 `dse-physics-reel` skill。劇本：`scripts_F1-F10.md`、`scripts_F11-F18.md`、`scripts_H1-H8.md`。
 
 ## 1. 已完成
 | 項目 | 狀態 | 位置 |
@@ -12,9 +12,10 @@
 | 第 1–10 條劇本（F1–F10） | 用戶已確認 | `kit/plans/scripts_F1-F10.md` |
 | 第 1–10 條影片（F1–F10） | **已出片並交付（2026-12-01）**，長度 80–101 秒 | spec：`kit/specs/f01_*.py`–`f10_*.py`、`vt_graph.py` |
 | 第 11–18 條影片（F11–F18） | **已出片並交付（2026-12-01）**，長度 89–103 秒 | spec：`kit/specs/f11_*.py`–`f18_*.py` |
-| YouTube | F1–F10 已上載（公開，ID 喺 `kit/youtube/uploaded.json`）；F11–F18 標題描述已備好 `videos_F11-F18.json`，**等用戶上載** | 腳本：`kit/youtube/upload_youtube.py`（用戶自己部電腦行）；`make_meta.py` 生成標題描述 |
+| 第 19–26 條影片（H1–H8 熱和氣體） | **已出片並交付（2026-12-01）**，長度 94–108 秒 | spec：`kit/specs/h01_*.py`–`h08_*.py` |
+| YouTube | F1–F10 已上載（公開，ID 喺 `kit/youtube/uploaded.json`）；F11–F18（`videos_F11-F18.json`）同 H1–H8（`videos_H1-H8.json`）標題描述已備好，**用戶分日上載中**（頻道每日上載上限約 10 條，唔係 API 配額） | 腳本：`kit/youtube/upload_youtube.py`（用戶自己部電腦行）；`make_meta.py` 生成標題描述 |
 | 物理網站 | https://wongsir1011.github.io/dse-physics/ ：撳封面用 YouTube 播（有 ID 先用），「直接播放」／「下載」用 720×1280 壓縮版（每條約 3 MB） | 生成：`python3 kit/site/build_site.py`（改 LIST；YouTube ID 自動讀 `kit/youtube/uploaded.json`） |
-| kit 新增 | `D()` 自由向量／力圖（physics.js `diagram`）、`bus`、`truck`；DYN `vthrow`、`track`、`hthrow`（水平拋＋直跌對照）、`collide`（一維碰撞）、`circle`（圓周運動＋繩斷切線飛）、`orbit`（衛星軌道）；字幕唔再喺英文詞中間斷 | `kit/shared/physics.js`、`kit/gen.py` |
+| kit 新增 | `D()` 自由向量／力圖（physics.js `diagram`）、`bus`、`truck`；DYN `vthrow`、`track`、`hthrow`（水平拋＋直跌對照）、`collide`（一維碰撞）、`circle`（圓周運動＋繩斷切線飛）、`orbit`（衛星軌道）、`particles`（粒子盒，vib=固體震動）；diagram 白色文字自動用深色描邊；字幕唔再喺英文詞中間斷 | `kit/shared/physics.js`、`kit/gen.py` |
 
 ## 2. 新對話要做
 1. `add_repo wongsir1011/dse-reels`（access=push，因為要推 spec 返上去）。
@@ -38,8 +39,8 @@
 - 用戶偏好：簡潔直接、誠實評估、大改動先問、細節自己處理；用「番」唔用「返」
 
 ## 4. 下一步／未決
-- 用戶上載 F11–F18 去 YouTube（`videos_F11-F18.json`），之後傳 `uploaded.json` 返嚟 → 更新 `kit/youtube/uploaded.json` → 跑 `build_site.py` → push 兩個 repo。
-- 下一批：熱和氣體 H1–H8 劇本已寫好（`kit/plans/scripts_H1-H8.md`），**等用戶確認**。之後：波動 W1–W15。
+- 用戶分日上載 F11–F18、H1–H8 去 YouTube，之後傳 `uploaded.json` 返嚟 → 更新 `kit/youtube/uploaded.json` → 跑 `build_site.py` → push 兩個 repo。
+- 下一批：波動 W1–W15（15 條，可以分兩批：W1–W8、W9–W15），寫好劇本一次過俾用戶確認。
 - 每批新片：`make_meta.py` 加一個 BATCH 生成 YouTube 標題描述；`build_site.py` LIST 加行。
 - 實測：estimate 時長 × 約 1.08 ≈ 真實時長；想 90 秒以上，estimate 要 ≥ 84 秒。旁白約 290 字 ≈ 100 秒。
 - F9、F10 字幕有兩處英文詞斷開（「m / g sin」、「free-body / diagram」），已上 YouTube，未重出；用戶話要先改。

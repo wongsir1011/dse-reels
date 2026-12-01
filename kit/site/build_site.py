@@ -25,6 +25,14 @@ LIST = [  # n, slug, title, code, format, chapter
  (16, 'f16_projectile', '拋體運動', 'F16', '60 秒例題', '力和運動'),
  (17, 'f17_circular_motion', '勻速圓周運動與向心力', 'F17', '常見錯誤', '力和運動'),
  (18, 'f18_gravitation', '萬有引力與衛星軌道速率', 'F18', '公式拆解', '力和運動'),
+ (19, 'h01_temperature_heat', '溫度、熱與內能', 'H1', '概念三幕', '熱和氣體'),
+ (20, 'h02_specific_heat', '比熱容', 'H2', '公式拆解', '熱和氣體'),
+ (21, 'h03_measure_shc', '量度比熱容', 'H3', '實驗 SBA', '熱和氣體'),
+ (22, 'h04_heat_transfer', '傳導、對流、輻射', 'H4', '生活解謎', '熱和氣體'),
+ (23, 'h05_latent_heat', '潛熱與物態轉變', 'H5', '公式拆解', '熱和氣體'),
+ (24, 'h06_heating_curve', '加熱與冷卻曲線', 'H6', '圖像判讀', '熱和氣體'),
+ (25, 'h07_gas_laws', '氣體定律', 'H7', '公式拆解', '熱和氣體'),
+ (26, 'h08_kinetic_theory', '分子運動論', 'H8', '概念三幕', '熱和氣體'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []
