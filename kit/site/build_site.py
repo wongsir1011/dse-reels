@@ -17,6 +17,14 @@ LIST = [  # n, slug, title, code, format, chapter
  (8, 'f08_newton3', '牛頓第三定律', 'F8', '常見錯誤', '力和運動'),
  (9, 'f09_incline', '力的分解與斜面', 'F9', '60 秒例題', '力和運動'),
  (10, 'f10_friction_fbd', '摩擦力與自由體圖', 'F10', '概念三幕', '力和運動'),
+ (11, 'f11_moments', '力矩與重心', 'F11', '公式拆解', '力和運動'),
+ (12, 'f12_work_energy_power', '功、能量與功率', 'F12', '公式拆解', '力和運動'),
+ (13, 'f13_energy_conservation', '能量守恆', 'F13', '60 秒例題', '力和運動'),
+ (14, 'f14_momentum_impulse', '動量與衝量', 'F14', '生活解謎', '力和運動'),
+ (15, 'f15_collisions', '彈性與非彈性碰撞', 'F15', '比較對決', '力和運動'),
+ (16, 'f16_projectile', '拋體運動', 'F16', '60 秒例題', '力和運動'),
+ (17, 'f17_circular_motion', '勻速圓周運動與向心力', 'F17', '常見錯誤', '力和運動'),
+ (18, 'f18_gravitation', '萬有引力與衛星軌道速率', 'F18', '公式拆解', '力和運動'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []

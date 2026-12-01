@@ -88,7 +88,14 @@ def split_subs(text, maxlen=13):
                 mid = q
             elif dots:                    # or right after a 「、」 near the middle
                 mid = min(dots, key=lambda i: abs(i - mid))
-            out += ["\x00" + core[:mid], "\x00" + core[mid:] + p[len(core):]]
+            # 唔好喺英文字中間斷（例如 elastic collision）：移去最近嘅空格／中英交界
+            lat = lambda ch: ch.isascii() and (ch.isalnum() or ch in " -+=/'.")
+            if 0 < mid < len(core) and lat(core[mid - 1]) and lat(core[mid]):
+                cands = [i for i in range(1, len(core)) if not (lat(core[i - 1]) and lat(core[i]))]
+                if not cands:                       # 成句都係英文術語：唔斷
+                    out.append(p); continue
+                mid = min(cands, key=lambda i: abs(i - mid))
+            out += ["\x00" + core[:mid].rstrip(), "\x00" + core[mid:].lstrip() + p[len(core):]]
         else:
             out.append(p)
     merged = []

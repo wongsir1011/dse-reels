@@ -14,6 +14,10 @@ BATCHES = {
                ('F5', 'f05_vertical_throw', '最高點 a = 0？'), ('F6', 'f06_inertia', '巴士急煞點解向前衝？'),
                ('F7', 'f07_newton2', 'F = ma 個 F 係咩力？'), ('F8', 'f08_newton3', '作用反作用會抵消？'),
                ('F9', 'f09_incline', 'sin 定 cos？'), ('F10', 'f10_friction_fbd', '推唔郁，摩擦力有幾大？')],
+    'F11-F18': [('F11', 'f11_moments', '門柄點解唔裝喺門鉸隔籬？'), ('F12', 'f12_work_energy_power', '拖喼做咗幾多功？'),
+                ('F13', 'f13_energy_conservation', '滑梯彎定直，速率一樣？'), ('F14', 'f14_momentum_impulse', '氣袋點樣救命？'),
+                ('F15', 'f15_collisions', '動量守恆，動能呢？'), ('F16', 'f16_projectile', '水平拋同直跌，邊個先落地？'),
+                ('F17', 'f17_circular_motion', '速率唔變，有冇加速度？'), ('F18', 'f18_gravitation', '太空站點解唔會跌落嚟？')],
 }
 
 def load_specs():

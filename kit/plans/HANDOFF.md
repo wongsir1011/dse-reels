@@ -1,6 +1,6 @@
 # 銜接方案：DSE 物理「一條片睇明」100 條
 
-> 新對話第一步：讀呢份檔案同 `kit/plans/scripts_F1-F10.md`，再載入 `dse-physics-reel` skill。
+> 新對話第一步：讀呢份檔案，再載入 `dse-physics-reel` skill。劇本：`scripts_F1-F10.md`、`scripts_F11-F18.md`。
 
 ## 1. 已完成
 | 項目 | 狀態 | 位置 |
@@ -11,8 +11,10 @@
 | 出片次序 | 跟課程章節：力和運動 F1–F18 → 熱和氣體 → 波動 → 電和磁 → 放射 → 四個選修 | skill 嘅「100 條課題地圖」 |
 | 第 1–10 條劇本（F1–F10） | 用戶已確認 | `kit/plans/scripts_F1-F10.md` |
 | 第 1–10 條影片（F1–F10） | **已出片並交付（2026-12-01）**，長度 80–101 秒 | spec：`kit/specs/f01_*.py`–`f10_*.py`、`vt_graph.py` |
-| 物理網站 | 已建：GitHub `wongsir1011/dse-physics`（720×1280 壓縮版，每條約 3 MB） | 生成：`python3 kit/site/build_site.py`（改 LIST 加新片） |
-| kit 新增 | `D()` 自由向量／力圖（physics.js `diagram`）、`bus`、`truck`、DYN `vthrow`（loop 參數）、`track` | `kit/shared/physics.js`、`kit/gen.py` |
+| 第 11–18 條影片（F11–F18） | **已出片並交付（2026-12-01）**，長度 89–103 秒 | spec：`kit/specs/f11_*.py`–`f18_*.py` |
+| YouTube | F1–F10 已上載（公開，ID 喺 `kit/youtube/uploaded.json`）；F11–F18 標題描述已備好 `videos_F11-F18.json`，**等用戶上載** | 腳本：`kit/youtube/upload_youtube.py`（用戶自己部電腦行）；`make_meta.py` 生成標題描述 |
+| 物理網站 | https://wongsir1011.github.io/dse-physics/ ：撳封面用 YouTube 播（有 ID 先用），「直接播放」／「下載」用 720×1280 壓縮版（每條約 3 MB） | 生成：`python3 kit/site/build_site.py`（改 LIST；YouTube ID 自動讀 `kit/youtube/uploaded.json`） |
+| kit 新增 | `D()` 自由向量／力圖（physics.js `diagram`）、`bus`、`truck`；DYN `vthrow`、`track`、`hthrow`（水平拋＋直跌對照）、`collide`（一維碰撞）、`circle`（圓周運動＋繩斷切線飛）、`orbit`（衛星軌道）；字幕唔再喺英文詞中間斷 | `kit/shared/physics.js`、`kit/gen.py` |
 
 ## 2. 新對話要做
 1. `add_repo wongsir1011/dse-reels`（access=push，因為要推 spec 返上去）。
@@ -36,9 +38,11 @@
 - 用戶偏好：簡潔直接、誠實評估、大改動先問、細節自己處理；用「番」唔用「返」
 
 ## 4. 下一步／未決
-- 下一批：F11–F18 劇本已寫好（`kit/plans/scripts_F11-F18.md`），**等用戶確認**；確認後先做片。
-- 網站：新片出咗之後 clone `dse-physics`，喺 `kit/site/build_site.py` 嘅 LIST 加一行，跑完 commit + push。GitHub Pages 要用戶喺 repo Settings → Pages 開（main / root）。
-- 實測：estimate 時長 × 約 1.08 ≈ 真實時長；想 90 秒以上，estimate 要 ≥ 84 秒（F7、F8 約 80 秒，偏短）。
+- 用戶上載 F11–F18 去 YouTube（`videos_F11-F18.json`），之後傳 `uploaded.json` 返嚟 → 更新 `kit/youtube/uploaded.json` → 跑 `build_site.py` → push 兩個 repo。
+- 下一批：熱和氣體 H1–H8 劇本，寫好一次過俾用戶確認。
+- 每批新片：`make_meta.py` 加一個 BATCH 生成 YouTube 標題描述；`build_site.py` LIST 加行。
+- 實測：estimate 時長 × 約 1.08 ≈ 真實時長；想 90 秒以上，estimate 要 ≥ 84 秒。旁白約 290 字 ≈ 100 秒。
+- F9、F10 字幕有兩處英文詞斷開（「m / g sin」、「free-body / diagram」），已上 YouTube，未重出；用戶話要先改。
 - 文言網站 `wongsir1011.github.io/dse-reels/` 嘅 GitHub Pages 用戶有冇開咗，未確認。
 
 ## 5. 已知坑
@@ -47,3 +51,5 @@
 - 背景程式喺回覆完結後幾分鐘會被停：長時間工作要喺同一輪內用前景指令等候（每次最多 10 分鐘）。
 - MiniMax 讀錯字：用 spec 嘅 `say_map` 或 cue 嘅 `say` 改同音字，畫面字幕照顯示原字。
 - Gemini TTS 每日只得 100 次，唔好用。
+- spec 入面唔好用 `A`、`D`、`G`、`S`、`TX`、`BX`、`TEX`、`PER`、`DYN` 做變數名（會蓋過 helper）。
+- `build.py` 每個項目資料夾有一份副本（gen 時複製）；改咗 kit 嘅 build.py 要重新 gen 或手動複製。

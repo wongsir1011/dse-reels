@@ -1,0 +1,151 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "F11",
+   "file": "力矩與重心.mp4",
+   "title": "力矩與重心｜門柄點解唔裝喺門鉸隔籬？｜一條片睇明 DSE 物理 F11",
+   "description": "門柄點解唔裝喺門鉸隔籬？\n一條片睇明《力矩與重心》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 力矩 ＝ F × 垂直距離——單位 N m；斜住推 d = r sin θ\n2. 平衡：順時針 ＝ 逆時針——力矩原理\n3. 距離由支點度——重量作用喺重心；均勻米尺喺中間\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "力矩與重心",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F12",
+   "file": "功、能量與功率.mp4",
+   "title": "功、能量與功率｜拖喼做咗幾多功？｜一條片睇明 DSE 物理 F12",
+   "description": "拖喼做咗幾多功？\n一條片睇明《功、能量與功率》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 功 W = Fs cos θ——力 ⊥ 位移 → 冇做功\n2. KE = ½mv²；PE = mgh——h 係垂直高度\n3. 功率 P = W ÷ t——單位 W（= J s⁻¹）\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "功、能量與功率",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F13",
+   "file": "能量守恆.mp4",
+   "title": "能量守恆｜滑梯彎定直，速率一樣？｜一條片睇明 DSE 物理 F13",
+   "description": "滑梯彎定直，速率一樣？\n一條片睇明《能量守恆》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 光滑：PE 全部變 KE——mgh = ½mv² → v = √(2gh)\n2. 只睇垂直高度——同質量、滑梯彎定直無關\n3. 損失 ＝ PE − KE——1471.5 − 960 ≈ 512 J（熱同聲）\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "能量守恆",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F14",
+   "file": "動量與衝量.mp4",
+   "title": "動量與衝量｜氣袋點樣救命？｜一條片睇明 DSE 物理 F14",
+   "description": "氣袋點樣救命？\n一條片睇明《動量與衝量》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 動量 p = mv（向量）——單位 kg m s⁻¹ = N s\n2. F = Δp ÷ Δt：Δt ↑ → F ↓——氣袋、沙池、接蛋向後縮\n3. 反彈：計方向——Δp = 0.2(−8 − 10) = −3.6 N s\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "動量與衝量",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F15",
+   "file": "彈性與非彈性碰撞.mp4",
+   "title": "彈性與非彈性碰撞｜動量守恆，動能呢？｜一條片睇明 DSE 物理 F15",
+   "description": "動量守恆，動能呢？\n一條片睇明《彈性與非彈性碰撞》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 冇外力：動量守恆——彈性、非彈性都係\n2. 彈性：KE 守恆——等質量：交換速度\n3. 非彈性：KE 減少——黐埋：9 J → 6 J；總能量仍守恆\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "彈性與非彈性碰撞",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F16",
+   "file": "拋體運動.mp4",
+   "title": "拋體運動｜水平拋同直跌，邊個先落地？｜一條片睇明 DSE 物理 F16",
+   "description": "水平拋同直跌，邊個先落地？\n一條片睇明《拋體運動》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 水平、垂直分開計——最後用畢氏定理合番\n2. 水平勻速，垂直自由落體——v_x 不變；v_y = gt\n3. t 只由高度決定——20 m → 2.02 s，同水平速度無關\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "拋體運動",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F17",
+   "file": "勻速圓周運動與向心力.mp4",
+   "title": "勻速圓周運動與向心力｜速率唔變，有冇加速度？｜一條片睇明 DSE 物理 F17",
+   "description": "速率唔變，有冇加速度？\n一條片睇明《勻速圓周運動與向心力》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. 有向心加速度——a = v² ÷ r，指向圓心\n2. 向心力 ＝ 淨力——繩張力、摩擦力、萬有引力\n3. 冇向心力 → 沿切線——冇離心力，只係慣性\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "勻速圓周運動與向心力",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "F18",
+   "file": "萬有引力與衛星軌道速率.mp4",
+   "title": "萬有引力與衛星軌道速率｜太空站點解唔會跌落嚟？｜一條片睇明 DSE 物理 F18",
+   "description": "太空站點解唔會跌落嚟？\n一條片睇明《萬有引力與衛星軌道速率》，2027 HKDSE 物理・必修「力和運動」。\n\n【三個重點】\n1. F = GMm ÷ r²：平方反比——r 加倍 → F 變 ¼\n2. r 由地心度——r = R + h；地面 g = 9.81 N kg⁻¹\n3. v = √(GM ÷ r)——同衛星質量無關；ISS ≈ 7.67 km s⁻¹\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "力和運動",
+    "萬有引力與衛星軌道速率",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

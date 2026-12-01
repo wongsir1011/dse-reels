@@ -289,5 +289,101 @@
       <path d="${d}" fill="none" stroke="${o.color || '#FFD84D'}" stroke-width="10" stroke-linecap="round"/>
       <circle cx="${bx}" cy="${by}" r="24" fill="#4A6FD8" stroke="${INK}" stroke-width="6"/></svg>`;
   };
+  const svgWrap = (W, H, s) => `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" overflow="visible">${s}</svg>`;
+  const vArrow = (x1, y1, x2, y2, c, w = 9) => {
+    const L = Math.hypot(x2 - x1, y2 - y1); if (L < 10) return '';
+    const ang = Math.atan2(y2 - y1, x2 - x1), hs = Math.min(w * 3, L * 0.5);
+    return `<path d="M${x1} ${y1} L${x2 - Math.cos(ang) * hs * 0.8} ${y2 - Math.sin(ang) * hs * 0.8}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>` + arrowHead(x2, y2, ang * 180 / Math.PI, hs, c);
+  };
+  const lbl = (x, y, t, c, fs = 34) => txt(x, y, t, { fs, font: 'HKBlack', fill: c || INK, extra: ' stroke="#fff" stroke-width="8" paint-order="stroke"' });
+
+  // horizontal throw from height h0 (m) at u (m/s); optional simultaneous drop, strobe dots, v components
+  //   {w,h,h0,u,scale(px/m),slow,drop,vec,strobe(dt s),loop(pause s)}  — x = ut, y = h0 − ½gt² (real)
+  dyn.hthrow = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 900, g = 9.81, k = o.scale || 35, h0 = o.h0 || 20, u = o.u || 5;
+    const gy = H - 40, x0 = 150, tf = Math.sqrt(2 * h0 / g), tr = tl / (o.slow || 1);
+    const t = Math.min(o.loop ? tr % (tf + o.loop) : tr, tf);
+    const P = tt => [x0 + u * tt * k, gy - (h0 - g * tt * tt / 2) * k];
+    let s = `<rect x="20" y="${gy - h0 * k}" width="${x0 - 20}" height="${h0 * k}" fill="#C9C3D9" stroke="${INK}" stroke-width="6"/>`;
+    for (let yy = gy - h0 * k + 40; yy < gy - 20; yy += 70) s += `<rect x="45" y="${yy}" width="30" height="34" fill="#BFE6FF" stroke="${INK}" stroke-width="3"/><rect x="95" y="${yy}" width="30" height="34" fill="#BFE6FF" stroke="${INK}" stroke-width="3"/>`;
+    s += `<path d="M10 ${gy} L${W - 10} ${gy}" stroke="${INK}" stroke-width="8"/>`;
+    let d = ''; for (let i = 0; i <= 50; i++) { const [x, y] = P(t * i / 50); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="#E2483D" stroke-width="5" stroke-dasharray="12 9"/>`;
+    if (o.strobe) for (let ts = o.strobe; ts < t; ts += o.strobe) {
+      const [x, y] = P(ts); s += `<circle cx="${x}" cy="${y}" r="10" fill="#FFD84D" opacity=".6"/>`;
+      if (o.drop) s += `<circle cx="${x0 - 30}" cy="${y}" r="10" fill="#8ED1FC" opacity=".6"/><path d="M${x0 - 30} ${y} L${x} ${y}" stroke="#8E96A8" stroke-width="2" stroke-dasharray="6 6"/>`;
+    }
+    const [bx, by] = P(t);
+    if (o.drop) s += `<circle cx="${x0 - 30}" cy="${by}" r="20" fill="#8ED1FC" stroke="${INK}" stroke-width="5"/>`;
+    s += `<circle cx="${bx}" cy="${by}" r="20" fill="#FFD84D" stroke="${INK}" stroke-width="5"/>`;
+    if (o.vec) { const c = o.vk || 9; s += vArrow(bx, by, bx + u * c, by, '#4A6FD8') + vArrow(bx, by, bx, by + g * t * c, '#3FAE6B'); }
+    el.innerHTML = svgWrap(W, H, s);
+  };
+
+  // 1-D collision on a track: {w,h, m1,m2, u1,u2, v1,v2, tc, slow, kind:'ball'|'cart', stick, loop, scale(px per m/s·s)}
+  //   positions follow the given velocities before/after tc (velocities from momentum conservation in the spec)
+  dyn.collide = (el, tl, o) => {
+    const W = o.w || 960, H = o.h || 360, k = o.scale || 90, tc = o.tc || 1.6, tr = tl / (o.slow || 1);
+    const T = o.loop ? tr % (tc + 3 + o.loop) : tr, cart = o.kind === 'cart';
+    const r1 = cart ? 110 + 15 * o.m1 : 70 + 10 * o.m1, r2 = cart ? 110 + 15 * o.m2 : 70 + 10 * o.m2;
+    const xc = W * (o.xc || 0.45), gy = H - 60;
+    const x1 = T < tc ? xc - r1 - (tc - T) * o.u1 * k : xc - r1 + (T - tc) * o.v1 * k;
+    const x2 = T < tc ? xc + r2 + (T - tc) * (o.u2 || 0) * k : xc + r2 + (T - tc) * o.v2 * k;
+    const body = (x, r, m, c) => cart
+      ? `<rect x="${x - r}" y="${gy - 110}" width="${2 * r}" height="90" rx="14" fill="${c}" stroke="${INK}" stroke-width="6"/>
+         <circle cx="${x - r * 0.55}" cy="${gy - 14}" r="16" fill="#3B3F52" stroke="${INK}" stroke-width="5"/><circle cx="${x + r * 0.55}" cy="${gy - 14}" r="16" fill="#3B3F52" stroke="${INK}" stroke-width="5"/>
+         ${txt(x, gy - 52, m + ' kg', { fs: 44, font: 'HKBlack' })}`
+      : `<circle cx="${x}" cy="${gy - r}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="6"/>${txt(x, gy - r + 14, m + ' kg', { fs: 38, font: 'HKBlack' })}`;
+    const vy = cart ? gy - 150 : gy - Math.max(r1, r2) * 2 - 40;
+    const vtag = (x, v) => Math.abs(v) < 1e-9 ? lbl(x, vy, '靜止', '#8E96A8', 40) : lbl(x, vy, (v < 0 ? '← ' : '') + Math.abs(v) + ' m s⁻¹' + (v > 0 ? ' →' : ''), '#E2483D', 42);
+    const after = T >= tc;
+    let s = `<path d="M10 ${gy} L${W - 10} ${gy}" stroke="${INK}" stroke-width="8"/>`;
+    s += body(x1, r1, o.m1, '#4A6FD8') + body(x2, r2, o.m2, '#F2A600');
+    if (after && o.stick) s += vtag((x1 + x2) / 2, o.v1);
+    else s += vtag(x1, after ? o.v1 : o.u1) + vtag(x2, after ? o.v2 : (o.u2 || 0));
+    if (after && T - tc < 0.35) s += `<g opacity="${1 - (T - tc) / 0.35}">${[0, 60, 120, 180, 240, 300].map(a => `<path d="M${xc + 30 * Math.cos(a * Math.PI / 180)} ${gy - 60 + 30 * Math.sin(a * Math.PI / 180)} L${xc + 60 * Math.cos(a * Math.PI / 180)} ${gy - 60 + 60 * Math.sin(a * Math.PI / 180)}" stroke="#FFD84D" stroke-width="8" stroke-linecap="round"/>`).join('')}</g>`;
+    el.innerHTML = svgWrap(W, H, s);
+  };
+
+  // uniform circular motion (top view): {w,h, R(px), v(m/s), r(m), slow, vel, acc, string, cut(s), ghosts, loop}
+  //   angle = (v/r)·t (real ω); after `cut` the ball leaves along the tangent at speed v
+  dyn.circle = (el, tl, o) => {
+    const W = o.w || 800, H = o.h || 800, cx = W / 2, cy = H / 2, R = o.R || 280, w = o.v / o.r, tr = tl / (o.slow || 1);
+    const ppm = R / o.r;                                       // px per metre
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#8E96A8" stroke-width="4" stroke-dasharray="14 12"/><circle cx="${cx}" cy="${cy}" r="12" fill="${INK}"/>`;
+    const pos = th => [cx + R * Math.cos(th), cy - R * Math.sin(th)];
+    const tan = th => [-Math.sin(th), -Math.cos(th)];         // screen-space unit tangent (counter-clockwise)
+    if (o.ghosts) for (let i = 0; i < 6; i++) {
+      const th = i * Math.PI / 3 + 0.3, [x, y] = pos(th), [tx, ty] = tan(th);
+      s += vArrow(x, y, x + tx * 110, y + ty * 110, '#4A6FD8', 7) + `<circle cx="${x}" cy="${y}" r="16" fill="#FFD84D" stroke="${INK}" stroke-width="4" opacity=".55"/>`;
+    }
+    const cut = o.cut != null && tr > o.cut;
+    const tUse = cut ? o.cut : tr, th = w * tUse;
+    let [bx, by] = pos(th); const [tx, ty] = tan(th);
+    if (cut) { const d = (tr - o.cut) * o.v * ppm; s += `<path d="M${bx} ${by} L${bx + tx * d} ${by + ty * d}" stroke="#E2483D" stroke-width="5" stroke-dasharray="12 9"/>`; bx += tx * d; by += ty * d; }
+    if (o.string !== false && !cut) s += `<path d="M${cx} ${cy} L${bx} ${by}" stroke="#7A5A3A" stroke-width="6"/>`;
+    if (o.vel) s += vArrow(bx, by, bx + tx * 150, by + ty * 150, '#4A6FD8') + lbl(bx + tx * 175, by + ty * 175, 'v', '#4A6FD8', 40);
+    if (o.acc && !cut) { const ux = (cx - bx) / R, uy = (cy - by) / R; s += vArrow(bx, by, bx + ux * 130, by + uy * 130, '#E2483D') + lbl(bx + ux * 165, by + uy * 165 + 12, o.accLabel || 'a', '#E2483D', 36); }
+    s += `<circle cx="${bx}" cy="${by}" r="26" fill="#FFD84D" stroke="${INK}" stroke-width="6"/>`;
+    el.innerHTML = svgWrap(W, H, s);
+  };
+
+  // satellite in circular orbit round the Earth: {w,h, Rp (earth px), rp (orbit px), T (display s per orbit), force, rline, label}
+  dyn.orbit = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 900, cx = W / 2, cy = H / 2, Rp = o.Rp || 220, rp = o.rp || 330, th = 2 * Math.PI * tl / (o.T || 6) + (o.th0 || 0);
+    const sx = cx + rp * Math.cos(th), sy = cy - rp * Math.sin(th);
+    let s = `<circle cx="${cx}" cy="${cy}" r="${rp}" fill="none" stroke="#8E96A8" stroke-width="4" stroke-dasharray="14 12"/>
+      <circle cx="${cx}" cy="${cy}" r="${Rp}" fill="#4A8BD8" stroke="${INK}" stroke-width="7"/>
+      <path d="M${cx - Rp * 0.6} ${cy - Rp * 0.3} q${Rp * 0.3} ${-Rp * 0.35} ${Rp * 0.55} ${-Rp * 0.05} q${Rp * 0.1} ${Rp * 0.35} ${-Rp * 0.2} ${Rp * 0.45} q${-Rp * 0.3} ${Rp * 0.05} ${-Rp * 0.35} ${-Rp * 0.4}z" fill="#6CC28A" stroke="${INK}" stroke-width="4"/>
+      <path d="M${cx + Rp * 0.15} ${cy + Rp * 0.2} q${Rp * 0.35} ${-Rp * 0.1} ${Rp * 0.45} ${Rp * 0.25} q${-Rp * 0.1} ${Rp * 0.3} ${-Rp * 0.4} ${Rp * 0.2}z" fill="#6CC28A" stroke="${INK}" stroke-width="4"/>
+      <circle cx="${cx}" cy="${cy}" r="8" fill="${INK}"/>`;
+    if (o.rline) s += `<path d="M${cx} ${cy} L${sx} ${sy}" stroke="#E2483D" stroke-width="5" stroke-dasharray="10 8"/>` + lbl((cx + sx) / 2 - 20 * Math.sin(th), (cy + sy) / 2 - 20 * Math.cos(th), 'r', '#E2483D', 42);
+    if (o.force) { const ux = (cx - sx) / rp, uy = (cy - sy) / rp; s += vArrow(sx, sy, sx + ux * 110, sy + uy * 110, '#E2483D'); }
+    if (o.vel) s += vArrow(sx, sy, sx - Math.sin(th) * 120, sy - Math.cos(th) * 120, '#4A6FD8');
+    s += `<g transform="translate(${sx} ${sy}) rotate(${-th * 180 / Math.PI})"><rect x="-14" y="-14" width="28" height="28" rx="4" fill="#E8E8F0" stroke="${INK}" stroke-width="4"/>
+      <rect x="-52" y="-9" width="34" height="18" fill="#4A6FD8" stroke="${INK}" stroke-width="3"/><rect x="18" y="-9" width="34" height="18" fill="#4A6FD8" stroke="${INK}" stroke-width="3"/></g>`;
+    if (o.label) s += lbl(sx, sy - 40, o.label, INK, 32);
+    el.innerHTML = svgWrap(W, H, s);
+  };
   window.PHY = { dyn, graphParts };
 })();
