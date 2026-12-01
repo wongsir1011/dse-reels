@@ -48,6 +48,16 @@ LIST = [  # n, slug, title, code, format, chapter
  (39, 'w13_young', '楊氏雙縫實驗', 'W13', '公式拆解', '波動'),
  (40, 'w14_grating', '衍射光柵', 'W14', '60 秒例題', '波動'),
  (41, 'w15_sound', '音調、響度、分貝與超聲波', 'W15', '比較對決', '波動'),
+ (42, 'e01_coulomb', '電荷與庫侖定律', 'E1', '公式拆解', '電和磁'),
+ (43, 'e02_field', '電場與電場強度', 'E2', '概念三幕', '電和磁'),
+ (44, 'e03_current', '電流 Q = It', 'E3', '公式拆解', '電和磁'),
+ (45, 'e04_emf_pd', '電勢差 vs 電動勢', 'E4', '比較對決', '電和磁'),
+ (46, 'e05_iv_graphs', '電阻、歐姆定律與 I-V 圖', 'E5', '圖像判讀', '電和磁'),
+ (47, 'e06_resistivity', '電阻率', 'E6', '公式拆解', '電和磁'),
+ (48, 'e07_series_parallel', '串聯 vs 並聯', 'E7', '比較對決', '電和磁'),
+ (49, 'e08_internal_r', '內阻', 'E8', '60 秒例題', '電和磁'),
+ (50, 'e09_power', '電功率', 'E9', '公式拆解', '電和磁'),
+ (51, 'e10_domestic', '家居電學與安全', 'E10', '生活解謎', '電和磁'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []

@@ -1,0 +1,185 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "E1",
+   "file": "電荷與庫侖定律.mp4",
+   "title": "電荷與庫侖定律｜除冷衫，頭髮點解企起？｜一條片睇明 DSE 物理 E1",
+   "description": "除冷衫，頭髮點解企起？\n一條片睇明《電荷與庫侖定律》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 同種相斥，異種相吸——摩擦起電：電子轉移\n2. F = Q₁Q₂ ÷ (4πε₀r²)——r × 2 → F ÷ 4\n3. μC = 10⁻⁶ C——負號只睇方向\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "電荷與庫侖定律",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E2",
+   "file": "電場與電場強度.mp4",
+   "title": "電場與電場強度｜冇接觸，點知對方存在？｜一條片睇明 DSE 物理 E2",
+   "description": "冇接觸，點知對方存在？\n一條片睇明《電場與電場強度》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 電場線：正 → 負——越密越強，永不相交\n2. E = F ÷ q——向量；點電荷 E ∝ 1/r²\n3. 平行板：E = V ÷ d——均勻電場\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "電場與電場強度",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E3",
+   "file": "電流 Q = It.mp4",
+   "title": "電流 Q = It｜充電器 2.0 A 即係乜？｜一條片睇明 DSE 物理 E3",
+   "description": "充電器 2.0 A 即係乜？\n一條片睇明《電流 Q = It》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. I = Q ÷ t——1 A = 1 C s⁻¹\n2. 常規電流 正 → 負——電子流相反；電流唔會用完\n3. 時間用秒——Q = It\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "電流 Q = It",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E4",
+   "file": "電勢差 vs 電動勢.mp4",
+   "title": "電勢差 vs 電動勢｜兩個「伏特」係咪同一樣嘢？｜一條片睇明 DSE 物理 E4",
+   "description": "兩個「伏特」係咪同一樣嘢？\n一條片睇明《電勢差 vs 電動勢》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 電動勢：電源俾能量——ε = E ÷ Q\n2. 電勢差：元件用能量——V = W ÷ Q；伏特計並聯\n3. 單位：V = J C⁻¹——同方向串聯電池：ε 相加\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "電勢差 vs 電動勢",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E5",
+   "file": "電阻、歐姆定律與 I-V 圖.mp4",
+   "title": "電阻、歐姆定律與 I-V 圖｜三條 I-V 線，邊條係邊個？｜一條片睇明 DSE 物理 E5",
+   "description": "三條 I-V 線，邊條係邊個？\n一條片睇明《電阻、歐姆定律與 I-V 圖》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 直線經原點：歐姆定律——R = V ÷ I 不變\n2. 燈泡：越熱 R 越大——R 用該點 V ÷ I，唔係斜率\n3. 二極管：單向——正向約 0.7 V 先導電\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "電阻、歐姆定律與 I-V 圖",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E6",
+   "file": "電阻率.mp4",
+   "title": "電阻率｜冷氣機點解要用粗電線？｜一條片睇明 DSE 物理 E6",
+   "description": "冷氣機點解要用粗電線？\n一條片睇明《電阻率》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. R = ρL ÷ A——ρ 只睇物料同溫度\n2. 直徑 × 2 → R ÷ 4——粗線電阻細\n3. A = πr²：用半徑——mm 轉 m\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "電阻率",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E7",
+   "file": "串聯 vs 並聯.mp4",
+   "title": "串聯 vs 並聯｜壞一粒燈，點解成串唔着？｜一條片睇明 DSE 物理 E7",
+   "description": "壞一粒燈，點解成串唔着？\n一條片睇明《串聯 vs 並聯》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 串聯：I 相同——R = R₁ + R₂；V 按 R 分\n2. 並聯：V 相同——1/R = 1/R₁ + 1/R₂\n3. 並聯加電阻：總 R ↓——總電流 ↑\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "串聯 vs 並聯",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E8",
+   "file": "內阻.mp4",
+   "title": "內阻｜6 V 電池，點解得 5 V？｜一條片睇明 DSE 物理 E8",
+   "description": "6 V 電池，點解得 5 V？\n一條片睇明《內阻》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. ε = I(R + r)——內阻同外電阻串聯\n2. 端電壓 V = ε − Ir——Ir：內阻損失\n3. 有電流：V——短路 I = ε ÷ r\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "內阻",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E9",
+   "file": "電功率.mp4",
+   "title": "電功率｜60 W 點解比 100 W 光？｜一條片睇明 DSE 物理 E9",
+   "description": "60 W 點解比 100 W 光？\n一條片睇明《電功率》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. P = IV = I²R = V²/R——E = Pt\n2. 串聯 I²R；並聯 V²/R——睇邊個量相同\n3. 銘牌：額定電壓下先成立——220 V 2200 W → 10 A，22 Ω\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "電功率",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E10",
+   "file": "家居電學與安全.mp4",
+   "title": "家居電學與安全｜拖板插滿電器，點解會燒？｜一條片睇明 DSE 物理 E10",
+   "description": "拖板插滿電器，點解會燒？\n一條片睇明《家居電學與安全》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 棕 L、藍 N、綠黃 E——保險絲、開關接火線\n2. 地線 + 保險絲——防觸電、防火\n3. 總電流、保險絲、度數——1 度 = 1 kWh\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "家居電學與安全",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

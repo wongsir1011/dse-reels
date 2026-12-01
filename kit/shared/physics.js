@@ -550,5 +550,16 @@
     if (o.labels !== false) s += lbl(W / 2, H * 0.12 - 14, '包層（n 細）', '#5B3FA8', 36) + lbl(W / 2, H * 0.88 + 44, '中間：纖芯（n 大）', '#1F6FA8', 36);
     el.innerHTML = svgWrap(W, H, s);
   };
+
+  // charges flowing along a polyline: {w,h,path:[[x,y]..], closed(bool), n, speed(px/s, negative = reverse), color, r}
+  dyn.flow = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 600, P = o.path || [[0, 0], [W, 0]], pts = o.closed ? P.concat([P[0]]) : P;
+    const seg = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); tot += l; }
+    const at = d => { d = ((d % tot) + tot) % tot; for (let i = 0; i < seg.length; i++) { if (d <= seg[i]) { const t = d / seg[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t]; } d -= seg[i]; } return pts[pts.length - 1]; };
+    const n = o.n || 16, sp = o.speed == null ? 120 : o.speed, r = o.r || 11;
+    let s = '';
+    for (let i = 0; i < n; i++) { const [x, y] = at(i * tot / n + tl * sp); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${o.color || '#FFD84D'}" stroke="${INK}" stroke-width="3"/>` + (o.sign ? `<text x="${x.toFixed(1)}" y="${(y + r * 0.45).toFixed(1)}" font-size="${r * 1.4}" text-anchor="middle" fill="#fff" font-family="HKBlack">${o.sign}</text>` : ''); }
+    el.innerHTML = svgWrap(W, H, s);
+  };
   window.PHY = { dyn, graphParts };
 })();

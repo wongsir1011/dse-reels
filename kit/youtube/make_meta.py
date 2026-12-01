@@ -30,12 +30,19 @@ BATCHES = {
                ('W11', 'w11_convex_lens', '放大鏡：近放大，遠倒轉？'), ('W12', 'w12_concave_lens', '防盜眼望出去點解變細？'),
                ('W13', 'w13_young', '兩條縫點解變一排光紋？'), ('W14', 'w14_grating', 'CD 點解反出彩虹？'),
                ('W15', 'w15_sound', '高音同大聲，示波器點分？')],
+    'E1-E10': [('E1', 'e01_coulomb', '除冷衫，頭髮點解企起？'), ('E2', 'e02_field', '冇接觸，點知對方存在？'),
+               ('E3', 'e03_current', '充電器 2.0 A 即係乜？'), ('E4', 'e04_emf_pd', '兩個「伏特」係咪同一樣嘢？'),
+               ('E5', 'e05_iv_graphs', '三條 I-V 線，邊條係邊個？'), ('E6', 'e06_resistivity', '冷氣機點解要用粗電線？'),
+               ('E7', 'e07_series_parallel', '壞一粒燈，點解成串唔着？'), ('E8', 'e08_internal_r', '6 V 電池，點解得 5 V？'),
+               ('E9', 'e09_power', '60 W 點解比 100 W 光？'), ('E10', 'e10_domestic', '拖板插滿電器，點解會燒？')],
 }
 
 def load_specs():
+    sys.path.insert(0, str(KIT))
     sys.argv = ['gen.py']
     sp = importlib.util.spec_from_file_location('gen', KIT / 'gen.py'); g = importlib.util.module_from_spec(sp); sp.loader.exec_module(g)
-    return {k: getattr(g, k) for k in dir(g)}
+    import elec
+    return {**{k: getattr(g, k) for k in dir(g)}, **{k: getattr(elec, k) for k in dir(elec) if not k.startswith('_')}}
 
 def clean(s):
     s = re.sub('<sub>(.*?)</sub>', r'_\1', s)

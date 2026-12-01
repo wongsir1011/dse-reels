@@ -316,6 +316,7 @@ def narration(V):
 
 def main(spec):
     ns = {'A': A, 'PER': PER, 'S': S, 'TX': TX, 'BX': BX, 'BUB': BUB, 'TEX': TEX, 'DYN': DYN, 'G': G, 'D': D}
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import elec; ns.update({k: getattr(elec, k) for k in dir(elec) if not k.startswith('_')})
     exec(Path(spec).read_text(encoding='utf-8'), ns)
     V = ns['V']
     tex_prepare(V)
