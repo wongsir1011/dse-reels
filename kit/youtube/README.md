@@ -33,11 +33,16 @@ Google Cloud 介面嘅字眼間中會改，以下係大概位置。
 
 ## 上載
 
+只檢查檔名同資料（唔連 YouTube）：
 ```
 cd DSE上載
-python3 upload_youtube.py --dir 影片 --dry-run        # 只檢查檔名同資料，唔連 YouTube
-python3 upload_youtube.py --dir 影片 --limit 1        # 先試一條
+python3 upload_youtube.py --dir 影片 --dry-run
 ```
+先試上載一條：
+```
+python3 upload_youtube.py --dir 影片 --limit 1
+```
+（Windows 用 `python` 代替 `python3`。）
 第一次會彈出瀏覽器：揀你個 YouTube 頻道 → 見到「Google 尚未驗證這個應用程式」→ 撳「繼續」（係你自己個 app）→ 允許。
 
 試完去 YouTube Studio 檢查第一條（標題、描述、公開設定、播放清單）。冇問題就上載其餘：

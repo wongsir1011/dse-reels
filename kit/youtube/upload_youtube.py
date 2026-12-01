@@ -3,8 +3,8 @@
 
 喺你自己部電腦行（唔係 Claude 嘅雲端工作區）：
   pip install google-api-python-client google-auth-oauthlib
-  python3 upload_youtube.py --dir "影片資料夾" --meta videos_F1-F10.json --limit 1     # 先試一條
-  python3 upload_youtube.py --dir "影片資料夾" --meta videos_F1-F10.json               # 上載其餘
+  先試一條：python3 upload_youtube.py --dir "影片資料夾" --limit 1
+  上載其餘：python3 upload_youtube.py --dir "影片資料夾"
 
 - 影片資料夾入面嘅檔名要同 json 嘅 "file" 一樣（即係 Claude 交付嘅「標量與向量.mp4」等）。
 - 第一次會開瀏覽器叫你登入 Google 並授權；之後用 token.json，唔使再登入。
