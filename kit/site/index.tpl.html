@@ -44,6 +44,9 @@ h2.ch span{background:var(--blue);color:#fff;border:3px solid var(--edge);border
 .meta .facts{margin:0;font-size:13px;color:var(--muted);white-space:nowrap}
 .dl{margin-top:auto;min-height:44px;display:grid;place-items:center;text-decoration:none;border:3px solid var(--edge);border-radius:14px;background:var(--green);color:#fff;
   font:700 16px "Noto Sans TC",sans-serif;box-shadow:0 4px 0 var(--edge)}
+.alt{display:flex;gap:6px;justify-content:space-between;font-size:13px;margin-top:8px}
+.alt a{color:var(--blue);font-weight:700;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.poster iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dl:hover{filter:brightness(1.06)}.dl:active{translate:0 3px;box-shadow:0 1px 0 var(--edge)}
 .dl:focus-visible,.poster:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .note{background:var(--card);border:4px solid var(--edge);border-radius:20px;padding:18px 22px;box-shadow:0 6px 0 var(--edge);max-width:760px}
@@ -64,7 +67,7 @@ h2.ch span{background:var(--blue);color:#fff;border:3px solid var(--edge);border
 <section class="band">
   <div class="note">
     <h3>點樣用</h3>
-    <p>網站版係 720×1280 壓縮版，方便手機睇同下載。內容跟現行《物理課程及評估指引（中四至中六）》。</p>
+    <p>撳封面用 YouTube 播放；學校網絡封咗 YouTube 就撳「直接播放」。「下載影片」係 720×1280 壓縮版。內容跟現行《物理課程及評估指引（中四至中六）》。</p>
     <p>出片次序：力和運動 → 熱和氣體 → 波動 → 電和磁 → 放射現象和核能 → 四個選修。</p>
   </div>
 </section>
@@ -79,16 +82,25 @@ main.innerHTML=chs.map(ch=>{const vs=VIDS.filter(v=>v.ch===ch);return `<h2 class
   <button class="poster" data-n="${v.n}" aria-label="播放《${v.title}》">
     <img src="v/${v.file}.jpg" alt="《${v.title}》封面" loading="lazy"><span class="no">${v.code}</span><span class="play"></span></button>
   <div class="meta"><h3>${v.title}</h3><p class="by">${v.fmt}</p><p class="facts">${mmss(v.dur)}　·　${v.mb} MB</p>
-  <a class="dl" href="v/${v.file}.mp4" download="${v.title}.mp4">下載影片</a></div></li>`).join("")}</ul>`}).join("");
-main.addEventListener("click",e=>{
-  const p=e.target.closest(".poster");
-  if(p&&!p.querySelector("video")){
-    const v=VIDS.find(x=>x.n==p.dataset.n);
-    main.querySelectorAll(".poster video").forEach(x=>x.pause());
+  <a class="dl" href="v/${v.file}.mp4" download="${v.title}.mp4">下載影片</a>
+  <div class="alt">${v.yt?`<a href="https://youtube.com/shorts/${v.yt}" target="_blank" rel="noopener">YouTube ↗</a>`:""}<a href="#" data-local="${v.n}">直接播放</a></div></div></li>`).join("")}</ul>`}).join("");
+const stopAll=()=>main.querySelectorAll(".poster").forEach(p=>{if(p.dataset.on){p.innerHTML=p.dataset.orig;delete p.dataset.on}});
+const play=(n,local)=>{
+  const v=VIDS.find(x=>x.n==n), p=main.querySelector(`.poster[data-n="${n}"]`);
+  stopAll(); p.dataset.orig=p.innerHTML; p.dataset.on=1;
+  if(v.yt&&!local){
+    p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&playsinline=1&rel=0" title="《${v.title}》" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  }else{
     const vid=document.createElement("video");
     vid.src=`v/${v.file}.mp4`;vid.controls=true;vid.playsInline=true;vid.poster=`v/${v.file}.jpg`;
     p.replaceChildren(vid);vid.play().catch(()=>{});
   }
+};
+main.addEventListener("click",e=>{
+  const l=e.target.closest("[data-local]");
+  if(l){e.preventDefault();play(l.dataset.local,true);return}
+  const p=e.target.closest(".poster");
+  if(p&&!p.dataset.on)play(p.dataset.n,false);
 });
 }
 </script>
