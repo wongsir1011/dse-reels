@@ -36,7 +36,7 @@
 - 用戶偏好：簡潔直接、誠實評估、大改動先問、細節自己處理；用「番」唔用「返」
 
 ## 4. 下一步／未決
-- 下一批：F11–F18 劇本（力矩、功與能、能量守恆、動量、碰撞、拋體、圓周運動、萬有引力），寫好一次過俾用戶確認。
+- 下一批：F11–F18 劇本已寫好（`kit/plans/scripts_F11-F18.md`），**等用戶確認**；確認後先做片。
 - 網站：新片出咗之後 clone `dse-physics`，喺 `kit/site/build_site.py` 嘅 LIST 加一行，跑完 commit + push。GitHub Pages 要用戶喺 repo Settings → Pages 開（main / root）。
 - 實測：estimate 時長 × 約 1.08 ≈ 真實時長；想 90 秒以上，estimate 要 ≥ 84 秒（F7、F8 約 80 秒，偏短）。
 - 文言網站 `wongsir1011.github.io/dse-reels/` 嘅 GitHub Pages 用戶有冇開咗，未確認。
