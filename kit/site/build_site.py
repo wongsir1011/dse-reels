@@ -41,6 +41,13 @@ LIST = [  # n, slug, title, code, format, chapter
  (32, 'w06_standing', '駐波', 'W6', '概念三幕', '波動'),
  (33, 'w07_em_spectrum', '電磁波譜', 'W7', '概念三幕', '波動'),
  (34, 'w08_plane_mirror', '光的反射與平面鏡', 'W8', '概念三幕', '波動'),
+ (35, 'w09_refraction', '折射與折射率', 'W9', '公式拆解', '波動'),
+ (36, 'w10_tir', '全內反射與臨界角', 'W10', '生活解謎', '波動'),
+ (37, 'w11_convex_lens', '凸透鏡成像', 'W11', '圖像判讀', '波動'),
+ (38, 'w12_concave_lens', '透鏡公式與凹透鏡', 'W12', '60 秒例題', '波動'),
+ (39, 'w13_young', '楊氏雙縫實驗', 'W13', '公式拆解', '波動'),
+ (40, 'w14_grating', '衍射光柵', 'W14', '60 秒例題', '波動'),
+ (41, 'w15_sound', '音調、響度、分貝與超聲波', 'W15', '比較對決', '波動'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []

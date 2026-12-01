@@ -1,0 +1,134 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "W9",
+   "file": "折射與折射率.mp4",
+   "title": "折射與折射率｜筷子落水點解「斷」？｜一條片睇明 DSE 物理 W9",
+   "description": "筷子落水點解「斷」？\n一條片睇明《折射與折射率》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. n₁ sin θ₁ = n₂ sin θ₂——角度由法線度起\n2. n = c ÷ v——入 n 大：偏向法線\n3. f 不變——v、λ 一齊變細\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "折射與折射率",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W10",
+   "file": "全內反射與臨界角.mp4",
+   "title": "全內反射與臨界角｜光纖點樣令光轉彎？｜一條片睇明 DSE 物理 W10",
+   "description": "光纖點樣令光轉彎？\n一條片睇明《全內反射與臨界角》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 光密 → 光疏，i ＞ c——兩個條件缺一不可\n2. sin c = 1 ÷ n——玻璃 41.8°；鑽石 24.4°\n3. 光纖、鑽石、棱鏡——45° ＞ 41.8°\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "全內反射與臨界角",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W11",
+   "file": "凸透鏡成像.mp4",
+   "title": "凸透鏡成像｜放大鏡：近放大，遠倒轉？｜一條片睇明 DSE 物理 W11",
+   "description": "放大鏡：近放大，遠倒轉？\n一條片睇明《凸透鏡成像》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 三條光線揀兩條——交點就係像\n2. 近 F 像越大；F 以內 → 虛像——相機、投影機、放大鏡\n3. 2F 等大；F 冇像——延長線畫虛線\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "凸透鏡成像",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W12",
+   "file": "透鏡公式與凹透鏡.mp4",
+   "title": "透鏡公式與凹透鏡｜防盜眼望出去點解變細？｜一條片睇明 DSE 物理 W12",
+   "description": "防盜眼望出去點解變細？\n一條片睇明《透鏡公式與凹透鏡》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 1/u + 1/v = 1/f——實正虛負\n2. 凹透鏡 f 取負——v 負 = 虛像，同物體同一邊\n3. 凹透鏡：虛、正、縮小——防盜眼、近視眼鏡\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "透鏡公式與凹透鏡",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W13",
+   "file": "楊氏雙縫實驗.mp4",
+   "title": "楊氏雙縫實驗｜兩條縫點解變一排光紋？｜一條片睇明 DSE 物理 W13",
+   "description": "兩條縫點解變一排光紋？\n一條片睇明《楊氏雙縫實驗》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. Δy = λD ÷ a——相鄰光紋距離\n2. D ↑、λ ↑ → 闊；a ↑ → 窄——白光：中間白，兩邊彩色\n3. 單位先轉米——nm = 10⁻⁹ m；mm = 10⁻³ m\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "楊氏雙縫實驗",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W14",
+   "file": "衍射光柵.mp4",
+   "title": "衍射光柵｜CD 點解反出彩虹？｜一條片睇明 DSE 物理 W14",
+   "description": "CD 點解反出彩虹？\n一條片睇明《衍射光柵》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. d sin θ = nλ——每級光點嘅角度\n2. d = 1 ÷ 線數——記得轉做米\n3. sin θ ≤ 1；光點 = 2n + 1——呢題：7 個\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "衍射光柵",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "W15",
+   "file": "音調、響度、分貝與超聲波.mp4",
+   "title": "音調、響度、分貝與超聲波｜高音同大聲，示波器點分？｜一條片睇明 DSE 物理 W15",
+   "description": "高音同大聲，示波器點分？\n一條片睇明《音調、響度、分貝與超聲波》，2027 HKDSE 物理・必修「波動」。\n\n【三個重點】\n1. 音調 ← 頻率；響度 ← 振幅——示波器：密 vs 高\n2. 聲強級：dB——長期 85 dB 以上傷聽覺\n3. 超聲波 ＞ 20 kHz——回聲：距離 = vt ÷ 2\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "波動",
+    "音調、響度、分貝與超聲波",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

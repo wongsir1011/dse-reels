@@ -69,21 +69,27 @@
     s += o.kind === 'concave'
       ? `<path d="M${cx - 16} ${cy - 200} Q${cx + 2} ${cy} ${cx - 16} ${cy + 200} L${cx + 16} ${cy + 200} Q${cx - 2} ${cy} ${cx + 16} ${cy - 200}Z" fill="#BFE6FF" stroke="${INK}" stroke-width="4"/>`
       : `<path d="M${cx} ${cy - 200} Q${cx + 34} ${cy} ${cx} ${cy + 200} Q${cx - 34} ${cy} ${cx} ${cy - 200}Z" fill="#BFE6FF" stroke="${INK}" stroke-width="4"/>`;
-    [cx - f, cx + f].forEach(x => s += `<circle cx="${x}" cy="${cy}" r="8" fill="${INK}"/>` + txt(x, cy + 40, 'F', { fs: 30, font: 'HKBlack' }));
+    const LF = o.fs || 38;
+    [cx - f, cx + f].forEach(x => s += `<circle cx="${x}" cy="${cy}" r="9" fill="${INK}"/>` + txt(x, cy + 46, 'F', { fs: LF, font: 'HKBlack' }));
+    if (o.f2) [cx - 2 * f, cx + 2 * f].forEach(x => { if (x > 10 && x < W - 10) s += `<circle cx="${x}" cy="${cy}" r="9" fill="#8E96A8"/>` + txt(x, cy + 46, '2F', { fs: LF - 4, font: 'HKBlack', fill: '#5A5F73' }); });
     const arr = (x, y0, hh, c, dash) => `<path d="M${x} ${y0} L${x} ${y0 - hh}" stroke="${c}" stroke-width="10"${dash ? ' stroke-dasharray="14 10"' : ''}/>` + arrowHead(x, y0 - hh, hh > 0 ? -90 : 90, 26, c);
-    s += arr(ox, cy, h, '#E2483D', false) + txt(ox, cy + 40, '物', { fs: 30, font: 'HKBlack', fill: '#E2483D' });
-    const ray = (pts, dash) => `<path class="dr" pathLength="1" d="M${pts.map(p => p.join(' ')).join(' L')}" fill="none" stroke="#F2A600" stroke-width="5"${dash ? ' stroke-dasharray="12 10"' : ''}/>`;
-    const tipY = cy - h, iy = cy - hi, far = W - 30;
+    s += arr(ox, cy, h, '#E2483D', false) + txt(ox, cy - h - 22, '物', { fs: LF, font: 'HKBlack', fill: '#E2483D', extra: ' stroke="#fff" stroke-width="8" paint-order="stroke"' });
+    const ray = (pts, dash) => `<path class="dr" pathLength="1" d="M${pts.map(p => p.join(' ')).join(' L')}" fill="none" stroke="#F2A600" stroke-width="${o.rw || 6}"${dash ? ' stroke-dasharray="12 10"' : ''}/>`;
+    const tipY = cy - h, iy = cy - hi, far = W - 30, noImg = !isFinite(v) || Math.abs(u - fs) < 1e-6;
+    // clip a ray end so it stays inside the box vertically
+    const clipEnd = (x0, y0, slope, xe) => { let ye = y0 + slope * (xe - x0); if (ye < 14) { xe = x0 + (14 - y0) / slope; ye = 14; } else if (ye > Hh - 14) { xe = x0 + (Hh - 14 - y0) / slope; ye = Hh - 14; } return [xe, ye]; };
     // ray 1: parallel to axis, then through/away from focus
     const slope1 = (cy - tipY) / fs;            // after lens: passes (cx+fs, cy)
-    s += ray([[ox, tipY], [cx, tipY], [far, tipY + slope1 * (far - cx)]]);
+    s += ray([[ox, tipY], [cx, tipY], clipEnd(cx, tipY, slope1, far)]);
     // ray 2: through optical centre, undeviated
     const slope2 = (cy - tipY) / (cx - ox);
-    s += ray([[ox, tipY], [far, tipY + slope2 * (far - ox)]]);
-    if (v < 0) {   // virtual image: dashed back-extensions
-      s += ray([[cx, tipY], [ix, iy]], true) + ray([[ox, tipY], [ix, iy]], true);
+    s += ray([[ox, tipY], clipEnd(ox, tipY, slope2, far)]);
+    // ray 3 (convex, object outside F): through near focus, then parallel to axis
+    if (o.ray3 && o.kind !== 'concave' && u > f + 1e-6) { const s3 = (cy - tipY) / (cx - f - ox), y3 = tipY + s3 * (cx - ox); s += ray([[ox, tipY], [cx, y3], [far, y3]]); }
+    if (!noImg) {
+      if (v < 0) s += ray([[cx, tipY], [ix, iy]], true) + ray([[ox, tipY], [ix, iy]], true);   // virtual image: dashed back-extensions
+      s += arr(ix, cy, hi, '#4A6FD8', v < 0) + txt(ix, hi > 0 ? cy - hi - 22 : cy - hi + 52, '像', { fs: LF, font: 'HKBlack', fill: '#4A6FD8', extra: ' stroke="#fff" stroke-width="8" paint-order="stroke"' });
     }
-    s += arr(ix, cy, hi, '#4A6FD8', v < 0) + txt(ix, cy + (hi > 0 ? 40 : -16) + (hi > 0 ? 0 : 0), '像', { fs: 30, font: 'HKBlack', fill: '#4A6FD8' });
     return `<svg viewBox="0 0 ${W} ${Hh}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
   };
 
@@ -501,6 +507,47 @@
     }
     s += '</g>';
     (o.marks || []).forEach(m => { s += `<circle cx="${m.x}" cy="${m.y}" r="16" fill="${m.color || '#FFD84D'}" stroke="${INK}" stroke-width="5"/>` + (m.label ? lbl(m.x + (m.dx || 0), m.y + (m.dy || -30), m.label, INK, 38) : ''); });
+    el.innerHTML = svgWrap(W, H, s);
+  };
+
+  // refraction / total internal reflection at a horizontal boundary; denser medium below.
+  //   {w,h,n1(below),n2(above),a0,a1(deg incidence),delay,dur, crit(bool show c label), lab1, lab2}
+  dyn.tir = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 640, cx = W / 2, cy = o.by || H * 0.45, L = Math.min(W, H) * 0.6, n1 = o.n1 || 1.5, n2 = o.n2 || 1;
+    const k = Math.max(0, Math.min(1, (tl - (o.delay || 0)) / (o.dur || 1e-6))), ia = (o.a0 + (o.a1 - o.a0) * k) * Math.PI / 180;
+    const sr = n1 * Math.sin(ia) / n2, isC = o.crit && Math.abs(sr - 1) < 0.004, tirOn = sr > 1 && !isC, ra = isC ? Math.PI / 2 : (tirOn ? 0 : Math.asin(Math.min(1, sr)));
+    let s = `<rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="24" fill="#FFFDF4" stroke="${INK}" stroke-width="6"/>`;
+    s += `<rect x="8" y="${cy}" width="${W - 16}" height="${H - cy - 12}" rx="0" fill="#BFE6FF"/><path d="M8 ${cy} L${W - 8} ${cy}" stroke="#5A5F73" stroke-width="6"/>`;
+    s += `<path d="M${cx} ${cy - L * 0.85} L${cx} ${cy + L * 0.85}" stroke="${INK}" stroke-width="4" stroke-dasharray="12 10"/>`;
+    const P = (a, len, up) => [cx + Math.sin(a) * len, cy + (up ? -1 : 1) * Math.cos(a) * len];
+    const [sx, sy] = [cx - Math.sin(ia) * L, cy + Math.cos(ia) * L];
+    s += vArrow(sx, sy, cx, cy, '#E2483D', 10);
+    const [fx, fy] = P(ia, L, false);
+    s += `<g opacity="${tirOn ? 1 : 0.35}">` + vArrow(cx, cy, fx, fy, '#E2483D', tirOn ? 10 : 6) + '</g>';
+    if (!tirOn) { const [rx, ry] = P(ra, L, true); s += vArrow(cx, cy, rx, ry, '#E2483D', 10); }
+    const arc = (a0, a1, r, up) => { const p0 = [cx + Math.sin(a0) * r, cy + (up ? -1 : 1) * Math.cos(a0) * r], p1 = [cx + Math.sin(a1) * r, cy + (up ? -1 : 1) * Math.cos(a1) * r]; return `<path d="M${p0[0]} ${p0[1]} A${r} ${r} 0 0 ${up ? 1 : 0} ${p1[0]} ${p1[1]}" fill="none" stroke="${INK}" stroke-width="5"/>`; };
+    // incidence angle is measured on the lower-left side: from normal (pointing down) to the incident ray
+    s += `<path d="M${cx} ${cy + 110} A110 110 0 0 1 ${cx - Math.sin(ia) * 110} ${cy + Math.cos(ia) * 110}" fill="none" stroke="${INK}" stroke-width="5"/>`;
+    const deg = v => (v * 180 / Math.PI).toFixed(1).replace(/\.0$/, '');
+    s += lbl(cx - 190, cy + 200, (isC ? 'c = ' : 'i = ') + deg(ia) + '°', '#A3271F', 46);
+    if (!tirOn) s += arc(0, ra, 90, true) + lbl(cx + 230, cy - 200, 'r = ' + deg(ra) + '°', '#1F6FA8', 46);
+    else s += lbl(cx, cy - 140, '全內反射！', '#A3271F', 56);
+    s += lbl(110, cy - 30, o.lab2 || '空氣', '#5A5F73', 42) + lbl(110, cy + 64, o.lab1 || '玻璃', '#1F6FA8', 42);
+    el.innerHTML = svgWrap(W, H, s);
+  };
+  // optical fibre (straight): core band, light zig-zags by TIR; a bright pulse runs along. {w,h,ang(deg from normal),speed(px/s),bounces}
+  dyn.fibre = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 360, y0 = H * 0.28, y1 = H * 0.72, ang = (o.ang || 70) * Math.PI / 180, dx = (y1 - y0) * Math.tan(ang);
+    let s = `<rect x="6" y="${H * 0.12}" width="${W - 12}" height="${H * 0.76}" rx="${H * 0.2}" fill="#E7E2F4" stroke="${INK}" stroke-width="6"/>`;
+    s += `<rect x="6" y="${y0}" width="${W - 12}" height="${y1 - y0}" fill="#BFE6FF" stroke="${INK}" stroke-width="4"/>`;
+    const pts = [[16, (y0 + y1) / 2]]; let x = 16 + dx / 2, top = true;
+    while (x < W - 16) { pts.push([x, top ? y0 : y1]); x += dx; top = !top; }
+    const last = pts[pts.length - 1], dir = top ? -1 : 1; pts.push([W - 16, last[1] + dir * (W - 16 - last[0]) / Math.tan(ang)]);
+    const seg = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); tot += l; }
+    let d = (tl * (o.speed || 500)) % (tot + 200), path = `M${pts[0][0]} ${pts[0][1]}`, hx = pts[0][0], hy = pts[0][1];
+    for (let i = 1; i < pts.length && d > 0; i++) { const t = Math.min(1, d / seg[i - 1]); hx = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t; hy = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t; path += ` L${hx} ${hy}`; d -= seg[i - 1]; }
+    s += `<path d="${path}" fill="none" stroke="#F2A600" stroke-width="8" stroke-linejoin="round"/><circle cx="${hx}" cy="${hy}" r="16" fill="#FFE34D" stroke="#E2483D" stroke-width="5"/>`;
+    if (o.labels !== false) s += lbl(W / 2, H * 0.12 - 14, '包層（n 細）', '#5B3FA8', 36) + lbl(W / 2, H * 0.88 + 44, '中間：纖芯（n 大）', '#1F6FA8', 36);
     el.innerHTML = svgWrap(W, H, s);
   };
   window.PHY = { dyn, graphParts };

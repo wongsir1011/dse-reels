@@ -77,6 +77,8 @@ def split_subs(text, maxlen=13):
     """Split narration into subtitle chunks (one line each, ≤ maxlen CJK chars)."""
     pieces = re.findall(r"[^，。！？：；]+[，。！？：；]?", text)   # 「、」唔斷句，保持並列詞一齊
     pieces = [p for p in pieces if p.strip()]
+    for i in range(len(pieces) - 2, -1, -1):   # 「三，」呢類得一兩個字嘅碎片併入下一句
+        if len(pieces[i].strip()) <= 2: pieces[i:i + 2] = [pieces[i] + pieces[i + 1]]
     out = []
     for p in pieces:
         core = p.rstrip(PAUSE_PUNCT)
@@ -89,12 +91,18 @@ def split_subs(text, maxlen=13):
             elif dots:                    # or right after a 「、」 near the middle
                 mid = min(dots, key=lambda i: abs(i - mid))
             # 唔好喺英文字中間斷（例如 elastic collision）：移去最近嘅空格／中英交界
-            lat = lambda ch: ch.isascii() and (ch.isalnum() or ch in " -+=/'.")
+            #   公式字元（下標、上標、希臘字母）都當英文處理，例如 n₁ sin θ₁、Δy
+            lat = lambda ch: (ch.isascii() and (ch.isalnum() or ch in " -+=/'.")) or ch in "₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺θλΔπμΩαβγ"
             if 0 < mid < len(core) and lat(core[mid - 1]) and lat(core[mid]):
                 cands = [i for i in range(1, len(core)) if not (lat(core[i - 1]) and lat(core[i]))]
                 if not cands:                       # 成句都係英文術語：唔斷
                     out.append(p); continue
-                mid = min(cands, key=lambda i: abs(i - mid))
+                # 優先喺空格旁邊斷（唔好將「等於」拆開）
+                mid = min(cands, key=lambda i: abs(i - mid) + (0 if " " in (core[i - 1], core[i]) else 3))
+            elif 0 < mid < len(core) and not lat(core[mid - 1]) and not lat(core[mid]):
+                # 中文字中間：如果附近有中英交界（例如「θ₁ 等於」），改喺交界斷，唔好拆開「等於」
+                near = [i for i in range(max(1, mid - 2), min(len(core), mid + 3)) if lat(core[i - 1]) != lat(core[i])]
+                if near: mid = min(near, key=lambda i: abs(i - mid))
             out += ["\x00" + core[:mid].rstrip(), "\x00" + core[mid:].lstrip() + p[len(core):]]
         else:
             out.append(p)

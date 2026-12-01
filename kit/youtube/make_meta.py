@@ -26,6 +26,10 @@ BATCHES = {
               ('W3', 'w03_v_f_lambda', '入淺水，邊個量變？'), ('W4', 'w04_diffraction', '聽到講嘢，見唔到人？'),
               ('W5', 'w05_interference', '兩個喇叭，點解忽大忽細？'), ('W6', 'w06_standing', '結他弦點解有啲點唔郁？'),
               ('W7', 'w07_em_spectrum', '手機到 X 光係同一種波？'), ('W8', 'w08_plane_mirror', '救護車啲字點解倒轉寫？')],
+    'W9-W15': [('W9', 'w09_refraction', '筷子落水點解「斷」？'), ('W10', 'w10_tir', '光纖點樣令光轉彎？'),
+               ('W11', 'w11_convex_lens', '放大鏡：近放大，遠倒轉？'), ('W12', 'w12_concave_lens', '防盜眼望出去點解變細？'),
+               ('W13', 'w13_young', '兩條縫點解變一排光紋？'), ('W14', 'w14_grating', 'CD 點解反出彩虹？'),
+               ('W15', 'w15_sound', '高音同大聲，示波器點分？')],
 }
 
 def load_specs():
@@ -35,7 +39,8 @@ def load_specs():
 
 def clean(s):
     s = re.sub('<sub>(.*?)</sub>', r'_\1', s)
-    return re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', s)).strip()
+    s = re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', s)).strip()
+    return s.replace('>', '＞').replace('<', '＜')   # YouTube 唔准 < >
 
 def main(batch):
     ns = load_specs(); out = []
