@@ -57,7 +57,16 @@ LIST = [  # n, slug, title, code, format, chapter
  (48, 'e07_series_parallel', '串聯 vs 並聯', 'E7', '比較對決', '電和磁'),
  (49, 'e08_internal_r', '內阻', 'E8', '60 秒例題', '電和磁'),
  (50, 'e09_power', '電功率', 'E9', '公式拆解', '電和磁'),
- (51, 'e10_domestic', '家居電學與安全', 'E10', '生活解謎', '電和磁'),
+ (51, 'e10_domestic', '家居電學與安全', 'E10', '生活解謎', '電和磁'), (52, 'e11_mag_field', '直導線與螺線管磁場', 'E11', '概念三幕', '電和磁'),
+ (53, 'e12_bil', '載流導體受力 F = BIL', 'E12', '公式拆解', '電和磁'),
+ (54, 'e13_qvb_hall', '移動電荷受力與霍爾效應', 'E13', '概念三幕', '電和磁'),
+ (55, 'e14_dc_motor', '直流電動機', 'E14', '概念三幕', '電和磁'),
+ (56, 'e15_faraday', '法拉第電磁感應定律', 'E15', '公式拆解', '電和磁'),
+ (57, 'e16_lenz', '楞次定律', 'E16', '常見錯誤', '電和磁'),
+ (58, 'e17_generator', '發電機與交流電', 'E17', '圖像判讀', '電和磁'),
+ (59, 'e18_rms', '交流電方均根值', 'E18', '公式拆解', '電和磁'),
+ (60, 'e19_transformer', '變壓器', 'E19', '60 秒例題', '電和磁'),
+ (61, 'e20_transmission', '高壓輸電', 'E20', '生活解謎', '電和磁'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []

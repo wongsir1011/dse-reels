@@ -1,0 +1,185 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "E11",
+   "file": "直導線與螺線管磁場.mp4",
+   "title": "直導線與螺線管磁場｜電線點解令指南針轉向？｜一條片睇明 DSE 物理 E11",
+   "description": "電線點解令指南針轉向？\n一條片睇明《直導線與螺線管磁場》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 磁場線 N → S——越密越強；單位 T\n2. 直導線：同心圓——B = μ₀I ÷ 2πr\n3. 螺線管：入面均勻——B = μ₀NI ÷ l\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "直導線與螺線管磁場",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E12",
+   "file": "載流導體受力 F = BIL.mp4",
+   "title": "載流導體受力 F = BIL｜銅棒一通電點解會郁？｜一條片睇明 DSE 物理 E12",
+   "description": "銅棒一通電點解會郁？\n一條片睇明《載流導體受力 F = BIL》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. F = BIL sin θ——平行：F = 0\n2. 左手：食指 B、中指 I、拇指 F——電動機、喇叭都靠佢\n3. 平行導線：同向相吸——反向相斥\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "載流導體受力 F = BIL",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E13",
+   "file": "移動電荷受力與霍爾效應.mp4",
+   "title": "移動電荷受力與霍爾效應｜電子喺磁場點解會打圈？｜一條片睇明 DSE 物理 E13",
+   "description": "電子喺磁場點解會打圈？\n一條片睇明《移動電荷受力與霍爾效應》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. F = QvB sin θ——左手定則；電子反轉\n2. F ⊥ v：唔做功——勻速圓周運動\n3. V_H = BI ÷ nQt——霍爾探測器量 B\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "移動電荷受力與霍爾效應",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E14",
+   "file": "直流電動機.mp4",
+   "title": "直流電動機｜摩打點樣一直轉？｜一條片睇明 DSE 物理 E14",
+   "description": "摩打點樣一直轉？\n一條片睇明《直流電動機》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 兩邊受力相反 → 力矩——平面 ∥ B 時最大\n2. 換向器：每半圈反轉電流——碳刷保持接觸\n3. 電流、匝數、磁鐵、軟鐵芯——弧形磁極：輻射磁場\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "直流電動機",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E15",
+   "file": "法拉第電磁感應定律.mp4",
+   "title": "法拉第電磁感應定律｜磁鐵停咗，點解冇電？｜一條片睇明 DSE 物理 E15",
+   "description": "磁鐵停咗，點解冇電？\n一條片睇明《法拉第電磁感應定律》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. Φ = BA——單位 Wb\n2. ε = NΔΦ ÷ Δt——冇變化就冇電\n3. 導體棒：ε = BLv——切割磁場線\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "法拉第電磁感應定律",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E16",
+   "file": "楞次定律.mp4",
+   "title": "楞次定律｜磁鐵跌入銅管，點解慢晒？｜一條片睇明 DSE 物理 E16",
+   "description": "磁鐵跌入銅管，點解慢晒？\n一條片睇明《楞次定律》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 反抗嘅係「變化」——唔係磁場本身\n2. 插入相斥，拉出相吸——電流方向相反\n3. 渦電流反抗運動——你做功 → 電能／熱\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "楞次定律",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E17",
+   "file": "發電機與交流電.mp4",
+   "title": "發電機與交流電｜踩得越快燈越光，背後係乜嘢圖？｜一條片睇明 DSE 物理 E17",
+   "description": "踩得越快燈越光，背後係乜嘢圖？\n一條片睇明《發電機與交流電》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 平面 ∥ B：ε 最大——平面 ⊥ B：ε = 0\n2. 轉快一倍：峰值、頻率 × 2——週期 ÷ 2\n3. 滑環 → 交流——換向器 → 脈動直流\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "發電機與交流電",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E18",
+   "file": "交流電方均根值.mp4",
+   "title": "交流電方均根值｜220 V 點解量到 311 V？｜一條片睇明 DSE 物理 E18",
+   "description": "220 V 點解量到 311 V？\n一條片睇明《交流電方均根值》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. rms = 峰值 ÷ √2——只限正弦波\n2. rms = 發熱效應相同嘅直流值——平均值 = 0\n3. 香港 220 V（rms）——峰值 311 V\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "交流電方均根值",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E19",
+   "file": "變壓器.mp4",
+   "title": "變壓器｜220 V 點樣變 12 V？｜一條片睇明 DSE 物理 E19",
+   "description": "220 V 點樣變 12 V？\n一條片睇明《變壓器》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. Vs ÷ Vp = Ns ÷ Np——升壓：Ns ＞ Np\n2. 理想：IpVp = IsVs——冇能量損失\n3. 只用交流電——疊片鐵芯減渦電流\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "變壓器",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "E20",
+   "file": "高壓輸電.mp4",
+   "title": "高壓輸電｜電塔點解要用 40 萬伏特？｜一條片睇明 DSE 物理 E20",
+   "description": "電塔點解要用 40 萬伏特？\n一條片睇明《高壓輸電》，2027 HKDSE 物理・必修「電和磁」。\n\n【三個重點】\n1. 高壓 → 電流細——損失少\n2. P_loss = I²R——V × 10 → 損失 ÷ 100\n3. 交流電 + 變壓器——400 kV → 11 kV → 220 V\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "電和磁",
+    "高壓輸電",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

@@ -81,3 +81,76 @@ def TBL(rows):
 
 def THEAD(b, c, cb='#4A6FD8', cc='#E2483D'):
     return f'<div class="ln" style="font-family:HKBlack"><span></span><span style="color:{cb}">{b}</span><span style="color:{cc}">{c}</span></div>'
+
+import math as _m
+
+def bfield(x0, y0, x1, y1, step=90, into=True, color='#B9A6E0', s=14):
+    """field into (×) or out of (·) the page."""
+    it = []
+    y = y0
+    while y <= y1:
+        x = x0
+        while x <= x1:
+            if into:
+                it += [{'t': 'line', 'pts': [[x - s, y - s], [x + s, y + s]], 'w': 5, 'color': color},
+                       {'t': 'line', 'pts': [[x + s, y - s], [x - s, y + s]], 'w': 5, 'color': color}]
+            else:
+                it += [{'t': 'dot', 'c': [x, y], 'r': 8, 'color': color}]
+            x += step
+        y += step
+    return it
+
+def compass(x, y, ang=0, r=46):
+    """ang: needle N direction in degrees (0 = up, clockwise)."""
+    a = _m.radians(ang); dx, dy = _m.sin(a) * (r - 8), -_m.cos(a) * (r - 8)
+    return [{'t': 'dot', 'c': [x, y], 'r': r, 'color': '#FFFFFF'},
+            {'t': 'line', 'pts': [[x, y], [round(x + dx, 1), round(y + dy, 1)]], 'w': 10, 'color': '#E2483D'},
+            {'t': 'line', 'pts': [[x, y], [round(x - dx, 1), round(y - dy, 1)]], 'w': 10, 'color': '#8E96A8'},
+            {'t': 'dot', 'c': [x, y], 'r': 7, 'color': INK}]
+
+def magnet(x, y, w=300, h=90, left='N', vert=False):
+    """bar magnet centred at (x,y); left (or top) pole label."""
+    other = 'S' if left == 'N' else 'N'
+    col = {'N': '#E2483D', 'S': '#4A7DFF'}
+    if vert:
+        a = [[x - h / 2, y - w / 2], [x + h / 2, y - w / 2], [x + h / 2, y], [x - h / 2, y]]
+        b = [[x - h / 2, y], [x + h / 2, y], [x + h / 2, y + w / 2], [x - h / 2, y + w / 2]]
+        ta, tb = (x, y - w / 4 + 20), (x, y + w / 4 + 20)
+    else:
+        a = [[x - w / 2, y - h / 2], [x, y - h / 2], [x, y + h / 2], [x - w / 2, y + h / 2]]
+        b = [[x, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x, y + h / 2]]
+        ta, tb = (x - w / 4, y + 20), (x + w / 4, y + 20)
+    return [{'t': 'line', 'pts': a, 'close': True, 'fill': col[left], 'w': 6, 'color': INK},
+            {'t': 'line', 'pts': b, 'close': True, 'fill': col[other], 'w': 6, 'color': INK},
+            {'t': 'text', 'x': ta[0], 'y': ta[1], 'text': left, 'fs': 54, 'color': '#FFFFFF'},
+            {'t': 'text', 'x': tb[0], 'y': tb[1], 'text': other, 'fs': 54, 'color': '#FFFFFF'}]
+
+def coil(x0, x1, y, h=140, n=6, color='#C98A4B'):
+    """side view of a solenoid/coil from x0 to x1 centred at y."""
+    it = []
+    step = (x1 - x0) / n
+    for i in range(n):
+        xa = x0 + i * step
+        it.append({'t': 'line', 'pts': [[round(xa, 1), y + h / 2], [round(xa + step * 0.5, 1), y - h / 2]], 'w': 8, 'color': color})
+        it.append({'t': 'line', 'pts': [[round(xa + step * 0.5, 1), y - h / 2], [round(xa + step, 1), y + h / 2]], 'w': 8, 'color': '#A66A33', 'dash': True})
+    return it
+
+def wire_dot(x, y, into=True, r=34):
+    it = [{'t': 'dot', 'c': [x, y], 'r': r, 'color': '#FFFDF4'}]
+    if into:
+        it += [{'t': 'line', 'pts': [[x - r * .5, y - r * .5], [x + r * .5, y + r * .5]], 'w': 6, 'color': INK},
+               {'t': 'line', 'pts': [[x + r * .5, y - r * .5], [x - r * .5, y + r * .5]], 'w': 6, 'color': INK}]
+    else:
+        it += [{'t': 'dot', 'c': [x, y], 'r': r * .3, 'color': INK}]
+    return it
+
+def rings(x, y, radii=(80, 150, 220), cw=True, color='#7A5CE0'):
+    """concentric field circles with arrow heads; cw = clockwise on screen (current into page)."""
+    it = []
+    for r in radii:
+        it += [{'t': 'arc', 'c': [x, y], 'r': r, 'a0': 0, 'a1': 179.9, 'color': color}, {'t': 'arc', 'c': [x, y], 'r': r, 'a0': 180, 'a1': 359.9, 'color': color}]
+        # arrow at top of circle pointing right (cw) or left (ccw)
+        sgn = 1 if cw else -1
+        it += [{'t': 'arrow', 'a': [x - sgn * 16, y - r], 'b': [x + sgn * 18, y - r], 'color': color, 'w': 6}]
+        it += [{'t': 'arrow', 'a': [x + sgn * 16, y + r], 'b': [x - sgn * 18, y + r], 'color': color, 'w': 6}]
+    return it

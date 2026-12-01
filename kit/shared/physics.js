@@ -561,5 +561,37 @@
     for (let i = 0; i < n; i++) { const [x, y] = at(i * tot / n + tl * sp); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${o.color || '#FFD84D'}" stroke="${INK}" stroke-width="3"/>` + (o.sign ? `<text x="${x.toFixed(1)}" y="${(y + r * 0.45).toFixed(1)}" font-size="${r * 1.4}" text-anchor="middle" fill="#fff" font-family="HKBlack">${o.sign}</text>` : ''); }
     el.innerHTML = svgWrap(W, H, s);
   };
+
+  // rotating coil between magnet poles (end-on view) + optional emf-time trace.
+  //   {w,h,f(rev/s),mode:'ac'|'dc'|'motor', graph(bool), gx:{dur, amp}, ghost:{f, amp}, delay}
+  dyn.gen = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || (o.graph ? 900 : 480), t = Math.max(0, tl - (o.delay || 0)), f = o.f || 0.5;
+    const cx = W / 2, cy = 230, R = 150, phi = 2 * Math.PI * f * t;
+    const fl = !!o.flip, cL = fl ? '#4A7DFF' : '#E2483D', cR = fl ? '#E2483D' : '#4A7DFF';
+    let s = `<rect x="20" y="90" width="120" height="280" rx="18" fill="${cL}" stroke="${INK}" stroke-width="6"/><rect x="${W - 140}" y="90" width="120" height="280" rx="18" fill="${cR}" stroke="${INK}" stroke-width="6"/>`;
+    s += txt(80, 250, fl ? 'S' : 'N', { fs: 64, font: 'HKBlack', fill: '#fff' }) + txt(W - 80, 250, fl ? 'N' : 'S', { fs: 64, font: 'HKBlack', fill: '#fff' });
+    for (const y of [130, 230, 330]) s += `<path d="M150 ${y} L${W - 150} ${y}" stroke="#C9B8E8" stroke-width="4" stroke-dasharray="14 12"/>` + (fl ? arrowHead(170, y, 180, 18, '#B9A6E0') : arrowHead(W - 170, y, 0, 18, '#B9A6E0'));
+    const ex = R * Math.sin(phi), ey = -R * Math.cos(phi);
+    s += `<path d="M${cx - ex} ${cy - ey} L${cx + ex} ${cy + ey}" stroke="#C98A4B" stroke-width="16" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="10" fill="${INK}"/>`;
+    const ends = [[cx + ex, cy + ey], [cx - ex, cy - ey]];
+    ends.forEach(([x, y], i) => {
+      let into = i === 0 ? Math.sin(phi) >= 0 : Math.sin(phi) < 0;          // generator: current sign follows emf
+      if (o.mode === 'motor') into = x < cx;                                 // commutator keeps left side ⊗
+      s += `<circle cx="${x}" cy="${y}" r="26" fill="#FFFDF4" stroke="${INK}" stroke-width="5"/>` +
+           (into ? `<path d="M${x - 13} ${y - 13} L${x + 13} ${y + 13} M${x + 13} ${y - 13} L${x - 13} ${y + 13}" stroke="${INK}" stroke-width="5"/>` : `<circle cx="${x}" cy="${y}" r="8" fill="${INK}"/>`);
+      if (o.mode === 'motor') s += vArrow(x, y + (into ? -32 : 32), x, y + (into ? -130 : 130), '#E2483D', 9);
+    });
+    if (o.graph) {
+      const g = o.gx || {}, gx0 = 90, gx1 = W - 30, gy = 650, A = g.amp || 150, dur = g.dur || 4, sx = (gx1 - gx0) / dur;
+      s += `<path d="M${gx0} ${gy - 210} L${gx0} ${gy + 210} M${gx0} ${gy} L${gx1} ${gy}" stroke="${INK}" stroke-width="5"/>` + lbl(gx0 + 30, gy - 216, 'ε', INK, 40) + lbl(gx1 - 10, gy + 50, 't', INK, 40);
+      const fn = (ff, aa, tt) => { const v = Math.sin(2 * Math.PI * ff * tt); return gy - aa * (o.mode === 'dc' ? Math.abs(v) : v); };
+      const t0 = Math.max(0, t - dur);                                       // scroll once the trace fills the axis
+      if (o.ghost) { let d = ''; for (let i = 0; i <= 240; i++) { const tt = t0 + dur * i / 240; d += (i ? ' L' : 'M') + (gx0 + (tt - t0) * sx).toFixed(1) + ' ' + fn(o.ghost.f, o.ghost.amp, tt).toFixed(1); } s += `<path d="${d}" fill="none" stroke="#8E96A8" stroke-width="5" stroke-dasharray="12 10"/>`; }
+      let d = '';
+      for (let i = 0; i <= 240; i++) { const tt = t0 + (t - t0) * i / 240; d += (i ? ' L' : 'M') + (gx0 + (tt - t0) * sx).toFixed(1) + ' ' + fn(f, A, tt).toFixed(1); }
+      s += `<path d="${d}" fill="none" stroke="#E2483D" stroke-width="7"/><circle cx="${gx0 + (t - t0) * sx}" cy="${fn(f, A, t)}" r="12" fill="#FFD84D" stroke="${INK}" stroke-width="4"/>`;
+    }
+    el.innerHTML = svgWrap(W, H, s);
+  };
   window.PHY = { dyn, graphParts };
 })();

@@ -1,6 +1,6 @@
 # 銜接方案：DSE 物理「一條片睇明」100 條
 
-> 新對話第一步：讀呢份檔案，再載入 `dse-physics-reel` skill。劇本：`scripts_F1-F10.md`、`scripts_F11-F18.md`、`scripts_H1-H8.md`、`scripts_W1-W8.md`、`scripts_W9-W15.md`、`scripts_E1-E10.md`。
+> 新對話第一步：讀呢份檔案，再載入 `dse-physics-reel` skill。劇本：`scripts_F1-F10.md`、`scripts_F11-F18.md`、`scripts_H1-H8.md`、`scripts_W1-W8.md`、`scripts_W9-W15.md`、`scripts_E1-E10.md`、`scripts_E11-E20.md`。
 
 ## 1. 已完成
 | 項目 | 狀態 | 位置 |
@@ -16,9 +16,10 @@
 | 第 27–34 條影片（W1–W8 波動） | **已出片並交付（2026-12-01）**，長度 85–105 秒 | spec：`kit/specs/w01_*.py`–`w08_*.py` |
 | 第 35–41 條影片（W9–W15 波動） | **已出片並交付（2026-12-01）**，長度 95–112 秒 | spec：`kit/specs/w09_*.py`–`w15_*.py` |
 | 第 42–51 條影片（E1–E10 電和磁） | **已出片並交付（2026-12-01）**，長度 84–102 秒 | spec：`kit/specs/e01_*.py`–`e10_*.py`；電路／電荷繪圖 helper 喺 `kit/elec.py`（gen.py 自動載入：loop、wire、cell、res、bulb、meter、diode、charge、arrow、text、TBL、THEAD） |
-| YouTube | F1–F10 已上載（公開，ID 喺 `kit/youtube/uploaded.json`）；F11–F18（`videos_F11-F18.json`）、H1–H8（`videos_H1-H8.json`）、W1–W8（`videos_W1-W8.json`）、W9–W15（`videos_W9-W15.json`）、E1–E10（`videos_E1-E10.json`）標題描述已備好，**用戶分日上載中**（頻道每日上載上限約 10 條，唔係 API 配額） | 腳本：`kit/youtube/upload_youtube.py`（用戶自己部電腦行）；`make_meta.py` 生成標題描述 |
+| 第 52–61 條影片（E11–E20 電和磁） | **已出片並交付（2026-12-01）**，長度 85–106 秒 | spec：`kit/specs/e11_*.py`–`e20_*.py`；elec.py 加 bfield、compass、magnet、coil、wire_dot、rings |
+| YouTube | F1–F10 已上載（公開，ID 喺 `kit/youtube/uploaded.json`）；F11–F18（`videos_F11-F18.json`）、H1–H8（`videos_H1-H8.json`）、W1–W8（`videos_W1-W8.json`）、W9–W15（`videos_W9-W15.json`）、E1–E10（`videos_E1-E10.json`）、E11–E20（`videos_E11-E20.json`）標題描述已備好，**用戶分日上載中**（頻道每日上載上限約 10 條，唔係 API 配額） | 腳本：`kit/youtube/upload_youtube.py`（用戶自己部電腦行）；`make_meta.py` 生成標題描述 |
 | 物理網站 | https://wongsir1011.github.io/dse-physics/ ：撳封面用 YouTube 播（有 ID 先用），「直接播放」／「下載」用 720×1280 壓縮版（每條約 3 MB） | 生成：`python3 kit/site/build_site.py`（改 LIST；YouTube ID 自動讀 `kit/youtube/uploaded.json`） |
-| kit 新增 | `D()` 自由向量／力圖（physics.js `diagram`）、`bus`、`truck`；DYN `vthrow`、`track`、`hthrow`（水平拋＋直跌對照）、`collide`（一維碰撞）、`circle`（圓周運動＋繩斷切線飛）、`orbit`（衛星軌道）、`particles`（粒子盒，vib=固體震動）、`pwave`（橫／縱波粒子）、`standing`（駐波）、`ripple`（水波槽：直波、衍射、雙源干涉、折射）、`tir`（折射／全內反射，入射角可掃）、`fibre`（光纖）、`flow`（電荷沿電路流動）；lens art 加 `f2`（2F 點）、`ray3`、`fs`、`rw`；diagram 白色文字自動用深色描邊；字幕唔再喺英文詞或公式（n₁ sin θ₁、Δy）中間斷，唔再拆開「等於」，唔再單獨出「一，」「三，」 | `kit/shared/physics.js`、`kit/gen.py` |
+| kit 新增 | `D()` 自由向量／力圖（physics.js `diagram`）、`bus`、`truck`；DYN `vthrow`、`track`、`hthrow`（水平拋＋直跌對照）、`collide`（一維碰撞）、`circle`（圓周運動＋繩斷切線飛）、`orbit`（衛星軌道）、`particles`（粒子盒，vib=固體震動）、`pwave`（橫／縱波粒子）、`standing`（駐波）、`ripple`（水波槽：直波、衍射、雙源干涉、折射）、`tir`（折射／全內反射，入射角可掃）、`fibre`（光纖）、`flow`（電荷沿電路流動）、`gen`（線圈喺磁極間轉＋ε-t 圖；mode ac／dc／motor，flip 對調磁極，ghost 比較曲線）；lens art 加 `f2`（2F 點）、`ray3`、`fs`、`rw`；diagram 白色文字自動用深色描邊；字幕唔再喺英文詞或公式（n₁ sin θ₁、Δy）中間斷，唔再拆開「等於」，唔再單獨出「一，」「三，」 | `kit/shared/physics.js`、`kit/gen.py` |
 
 ## 2. 新對話要做
 1. `add_repo wongsir1011/dse-reels`（access=push，因為要推 spec 返上去）。
@@ -42,8 +43,8 @@
 - 用戶偏好：簡潔直接、誠實評估、大改動先問、細節自己處理；用「番」唔用「返」
 
 ## 4. 下一步／未決
-- 用戶分日上載 F11–F18、H1–H8、W1–W8、W9–W15、E1–E10 去 YouTube，之後傳 `uploaded.json` 返嚟 → 更新 `kit/youtube/uploaded.json` → 跑 `build_site.py` → push 兩個 repo。
-- 下一批：電和磁 E11–E20 劇本（未寫）；之後放射現象 R1–R7。
+- 用戶分日上載 F11–F18、H1–H8、W1–W8、W9–W15、E1–E10、E11–E20 去 YouTube，之後傳 `uploaded.json` 返嚟 → 更新 `kit/youtube/uploaded.json` → 跑 `build_site.py` → push 兩個 repo。
+- 下一批：放射現象和核能 R1–R7 劇本（未寫）；之後選修。
 - W1–W8 出片時字幕可能有單獨「一」「三」閃出（舊 split_subs），未重出。
 - `make_meta.py` 會自動將描述入面嘅 < > 換做全形（YouTube 唔准）。
 - 每批新片：`make_meta.py` 加一個 BATCH 生成 YouTube 標題描述；`build_site.py` LIST 加行。
