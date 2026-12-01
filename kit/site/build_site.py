@@ -66,7 +66,13 @@ LIST = [  # n, slug, title, code, format, chapter
  (58, 'e17_generator', '發電機與交流電', 'E17', '圖像判讀', '電和磁'),
  (59, 'e18_rms', '交流電方均根值', 'E18', '公式拆解', '電和磁'),
  (60, 'e19_transformer', '變壓器', 'E19', '60 秒例題', '電和磁'),
- (61, 'e20_transmission', '高壓輸電', 'E20', '生活解謎', '電和磁'),
+ (61, 'e20_transmission', '高壓輸電', 'E20', '生活解謎', '電和磁'), (62, 'r01_atom', '原子結構與同位素', 'R1', '概念三幕', '放射現象和核能'),
+ (63, 'r02_abg', 'α、β、γ 輻射', 'R2', '比較對決', '放射現象和核能'),
+ (64, 'r03_decay_eq', '核衰變方程', 'R3', '60 秒例題', '放射現象和核能'),
+ (65, 'r04_half_life', '半衰期', 'R4', '圖像判讀', '放射現象和核能'),
+ (66, 'r05_detection', '輻射探測與安全', 'R5', '生活解謎', '放射現象和核能'),
+ (67, 'r06_mass_energy', '質能關係 ΔE = Δmc²', 'R6', '公式拆解', '放射現象和核能'),
+ (68, 'r07_fission_fusion', '核裂變 vs 核聚變', 'R7', '比較對決', '放射現象和核能'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []

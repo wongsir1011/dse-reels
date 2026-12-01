@@ -154,3 +154,34 @@ def rings(x, y, radii=(80, 150, 220), cw=True, color='#7A5CE0'):
         it += [{'t': 'arrow', 'a': [x - sgn * 16, y - r], 'b': [x + sgn * 18, y - r], 'color': color, 'w': 6}]
         it += [{'t': 'arrow', 'a': [x + sgn * 16, y + r], 'b': [x - sgn * 18, y + r], 'color': color, 'w': 6}]
     return it
+
+def nucleus(x, y, p=2, n=2, r=22, seed=1):
+    """cluster of protons (red, +) and neutrons (grey) packed in a disc."""
+    import random
+    rnd = random.Random(seed)
+    tot = p + n
+    pts = []
+    k = 0
+    ring = 0
+    while len(pts) < tot:
+        if ring == 0:
+            pts.append((0, 0)); ring = 1; continue
+        cnt = 6 * ring
+        for i in range(cnt):
+            a = 2 * _m.pi * i / cnt + ring * 0.4
+            pts.append((ring * r * 1.55 * _m.cos(a), ring * r * 1.55 * _m.sin(a)))
+            if len(pts) >= tot: break
+        ring += 1
+    kinds = ['p'] * p + ['n'] * n
+    rnd.shuffle(kinds)
+    it = []
+    for (dx, dy), kd in zip(pts, kinds):
+        it.append({'t': 'dot', 'c': [round(x + dx, 1), round(y + dy, 1)], 'r': r, 'color': '#E2483D' if kd == 'p' else '#AEB6C8'})
+    return it
+
+def orbit(x, y, rx, ry, color='#8E96A8'):
+    pts = [[round(x + rx * _m.cos(2 * _m.pi * i / 48), 1), round(y + ry * _m.sin(2 * _m.pi * i / 48), 1)] for i in range(49)]
+    return [{'t': 'line', 'pts': pts, 'w': 4, 'color': color, 'dash': True}]
+
+def electron(x, y, r=16):
+    return [{'t': 'dot', 'c': [x, y], 'r': r, 'color': '#4A7DFF'}]

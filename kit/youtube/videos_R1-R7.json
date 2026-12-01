@@ -1,0 +1,134 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "R1",
+   "file": "原子結構與同位素.mp4",
+   "title": "原子結構與同位素｜原子入面係乜嘢？｜一條片睇明 DSE 物理 R1",
+   "description": "原子入面係乜嘢？\n一條片睇明《原子結構與同位素》，2027 HKDSE 物理・必修「放射現象和核能」。\n\n【三個重點】\n1. 核：質子 + 中子——電子喺外面\n2. A 核子數；Z 質子數——中子數 = A − Z\n3. 同位素：Z 同，A 唔同——碳-12、碳-14\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "放射現象和核能",
+    "原子結構與同位素",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "R2",
+   "file": "α、β、γ 輻射.mp4",
+   "title": "α、β、γ 輻射｜紙、鋁、鉛，邊種擋得住？｜一條片睇明 DSE 物理 R2",
+   "description": "紙、鋁、鉛，邊種擋得住？\n一條片睇明《α、β、γ 輻射》，2027 HKDSE 物理・必修「放射現象和核能」。\n\n【三個重點】\n1. α 氦核、β 電子、γ 電磁波——+2、−1、0\n2. 電離越強，穿透越弱——紙、鋁、厚鉛\n3. 磁場：γ 唔彎——α、β 彎向相反；β 彎得多\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "放射現象和核能",
+    "α、β、γ 輻射",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "R3",
+   "file": "核衰變方程.mp4",
+   "title": "核衰變方程｜放出輻射，點解變咗另一種元素？｜一條片睇明 DSE 物理 R3",
+   "description": "放出輻射，點解變咗另一種元素？\n一條片睇明《核衰變方程》，2027 HKDSE 物理・必修「放射現象和核能」。\n\n【三個重點】\n1. A、Z 守恆——兩邊相等\n2. α：A − 4，Z − 2——β：Z + 1；γ：不變\n3. 先 α 後 β——A 計 α，Z 計 β\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "放射現象和核能",
+    "核衰變方程",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "R4",
+   "file": "半衰期.mp4",
+   "title": "半衰期｜放射性物質幾時衰變完？｜一條片睇明 DSE 物理 R4",
+   "description": "放射性物質幾時衰變完？\n一條片睇明《半衰期》，2027 HKDSE 物理・必修「放射現象和核能」。\n\n【三個重點】\n1. T½：減到一半嘅時間——永遠唔到零\n2. N = N₀(½)^(t/T½)——A = kN\n3. 先減本底——溫度改變唔到 T½\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "放射現象和核能",
+    "半衰期",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "R5",
+   "file": "輻射探測與安全.mp4",
+   "title": "輻射探測與安全｜坐喺屋企都受緊輻射？｜一條片睇明 DSE 物理 R5",
+   "description": "坐喺屋企都受緊輻射？\n一條片睇明《輻射探測與安全》，2027 HKDSE 物理・必修「放射現象和核能」。\n\n【三個重點】\n1. 香港本底：每年約 2 mSv——氡氣最多\n2. GM 管：電離計數——Bq 強度；Sv 劑量\n3. 時間短、距離遠、有屏蔽——α 入體內最危險\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "放射現象和核能",
+    "輻射探測與安全",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "R6",
+   "file": "質能關係 ΔE = Δmc².mp4",
+   "title": "質能關係 ΔE = Δmc²｜一克物質變成幾多能量？｜一條片睇明 DSE 物理 R6",
+   "description": "一克物質變成幾多能量？\n一條片睇明《質能關係 ΔE = Δmc²》，2027 HKDSE 物理・必修「放射現象和核能」。\n\n【三個重點】\n1. ΔE = Δmc²——1 g → 9.0 × 10¹³ J\n2. 質量虧損 → 結合能——核比分開嘅核子輕\n3. 1 u ↔ 931.5 MeV——1 MeV = 1.60 × 10⁻¹³ J\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "放射現象和核能",
+    "質能關係 ΔE = Δmc²",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "R7",
+   "file": "核裂變 vs 核聚變.mp4",
+   "title": "核裂變 vs 核聚變｜核電站同太陽，做法剛好相反？｜一條片睇明 DSE 物理 R7",
+   "description": "核電站同太陽，做法剛好相反？\n一條片睇明《核裂變 vs 核聚變》，2027 HKDSE 物理・必修「放射現象和核能」。\n\n【三個重點】\n1. 裂變：重核分裂——連鎖反應；控制棒\n2. 聚變：輕核結合——極高溫；每核子約 4 倍\n3. 共通：質量虧損——ΔE = Δmc²\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "放射現象和核能",
+    "核裂變 vs 核聚變",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}
