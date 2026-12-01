@@ -40,7 +40,7 @@
 
 ## 4. 下一步／未決
 - 用戶分日上載 F11–F18、H1–H8 去 YouTube，之後傳 `uploaded.json` 返嚟 → 更新 `kit/youtube/uploaded.json` → 跑 `build_site.py` → push 兩個 repo。
-- 下一批：波動 W1–W15（15 條，可以分兩批：W1–W8、W9–W15），寫好劇本一次過俾用戶確認。
+- 下一批：波動 W1–W8 劇本已寫好（`kit/plans/scripts_W1-W8.md`），**等用戶確認**；之後 W9–W15。
 - 每批新片：`make_meta.py` 加一個 BATCH 生成 YouTube 標題描述；`build_site.py` LIST 加行。
 - 實測：estimate 時長 × 約 1.08 ≈ 真實時長；想 90 秒以上，estimate 要 ≥ 84 秒。旁白約 290 字 ≈ 100 秒。
 - F9、F10 字幕有兩處英文詞斷開（「m / g sin」、「free-body / diagram」），已上 YouTube，未重出；用戶話要先改。
