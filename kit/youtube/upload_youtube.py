@@ -106,8 +106,11 @@ def main():
         try:
             r = upload(yt, vdir / v['file'], v, D)
         except HttpError as e:
-            if 'quotaExceeded' in str(e) or 'uploadLimitExceeded' in str(e):
-                print('\n今日配額用完。聽日（香港時間約下午三點／四點後）再行同一句指令，會由下一條續上。'); break
+            if 'uploadLimitExceeded' in str(e) or 'uploadRateLimitExceeded' in str(e):
+                print('\n頻道 24 小時上載上限到咗（YouTube 按頻道計，同 API 配額無關）。'
+                      '\n約 24 小時後（由今日第一條上載時間計）再行同一句指令，會由下一條續上。'); break
+            if 'quotaExceeded' in str(e):
+                print('\nAPI 項目今日配額用完。香港時間下午四點後（太平洋時間午夜重設）再行同一句指令，會由下一條續上。'); break
             raise
         vid = r['id']; log[v['code']] = {'id': vid, 'title': v['title'], 'privacy': r['status']['privacyStatus']}
         log_p.write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding='utf-8')
