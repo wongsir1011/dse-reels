@@ -1,0 +1,151 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "B1",
+   "file": "盧瑟福散射實驗.mp4",
+   "title": "盧瑟福散射實驗｜原子係實心定空心？｜一條片睇明 DSE 物理 B1",
+   "description": "原子係實心定空心？\n一條片睇明《盧瑟福散射實驗》，2027 HKDSE 物理・選修「原子世界」。\n\n【三個重點】\n1. 大部分直穿，極少數反彈——少數偏轉\n2. 原子大部分係空——核：細、正電、集中質量\n3. 局限：原子穩定、線光譜——→ 玻爾模型\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "原子世界",
+    "盧瑟福散射實驗",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "B2",
+   "file": "光電效應實驗結果.mp4",
+   "title": "光電效應實驗結果｜強紅光都打唔出電子？｜一條片睇明 DSE 物理 B2",
+   "description": "強紅光都打唔出電子？\n一條片睇明《光電效應實驗結果》，2027 HKDSE 物理・選修「原子世界」。\n\n【三個重點】\n1. 光強 → 電子數目——飽和電流 ↑，Vₛ 唔變\n2. 頻率 → 最大動能——f ＜ f₀ 冇電子；斜率 h\n3. 波動理論 ✗——光 = 光子\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "原子世界",
+    "光電效應實驗結果",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "B3",
+   "file": "愛因斯坦光電方程.mp4",
+   "title": "愛因斯坦光電方程｜光子能量去晒邊？｜一條片睇明 DSE 物理 B3",
+   "description": "光子能量去晒邊？\n一條片睇明《愛因斯坦光電方程》，2027 HKDSE 物理・選修「原子世界」。\n\n【三個重點】\n1. hf = φ + ½mₑv²ₘₐₓ——一粒光子 → 一粒電子\n2. φ = hf₀；Eₖ = eVₛ——截止電壓量動能\n3. 1 eV = 1.60 × 10⁻¹⁹ J——先統一單位\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "原子世界",
+    "愛因斯坦光電方程",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "B4",
+   "file": "線光譜與玻爾模型.mp4",
+   "title": "線光譜與玻爾模型｜氫光點解只有幾種顏色？｜一條片睇明 DSE 物理 B4",
+   "description": "氫光點解只有幾種顏色？\n一條片睇明《線光譜與玻爾模型》，2027 HKDSE 物理・選修「原子世界」。\n\n【三個重點】\n1. 發射彩線 = 吸收黑線——元素指紋\n2. mₑvr = nh/2π——軌道上唔輻射\n3. Eₙ = −13.6/n² eV——能級分立 → 線光譜\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "原子世界",
+    "線光譜與玻爾模型",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "B5",
+   "file": "能級、激發與電離.mp4",
+   "title": "能級、激發與電離｜電子得，光子唔得？｜一條片睇明 DSE 物理 B5",
+   "description": "電子得，光子唔得？\n一條片睇明《能級、激發與電離》，2027 HKDSE 物理・選修「原子世界」。\n\n【三個重點】\n1. 電子：部分能量——剩低嘅帶走\n2. 光子：啱啱好——≥ 13.6 eV 就電離\n3. n = 3 → 3 條線——3→2、3→1、2→1\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "原子世界",
+    "能級、激發與電離",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "B6",
+   "file": "波粒二象性與德布羅意波長.mp4",
+   "title": "波粒二象性與德布羅意波長｜電子都會衍射？｜一條片睇明 DSE 物理 B6",
+   "description": "電子都會衍射？\n一條片睇明《波粒二象性與德布羅意波長》，2027 HKDSE 物理・選修「原子世界」。\n\n【三個重點】\n1. λ = h/p——德布羅意波長\n2. 電子衍射——物質有波動性\n3. 電壓 ↑ → λ ↓——環收細\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "原子世界",
+    "波粒二象性與德布羅意波長",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "B7",
+   "file": "分辨本領與電子顯微鏡.mp4",
+   "title": "分辨本領與電子顯微鏡｜點解光學顯微鏡睇唔清病毒？｜一條片睇明 DSE 物理 B7",
+   "description": "點解光學顯微鏡睇唔清病毒？\n一條片睇明《分辨本領與電子顯微鏡》，2027 HKDSE 物理・選修「原子世界」。\n\n【三個重點】\n1. θ ≈ 1.22λ/d——λ 越短越清\n2. 電子 λ 短 10⁵ 倍——分辨本領高\n3. TEM 內部｜SEM 表面——STM 原子\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "原子世界",
+    "分辨本領與電子顯微鏡",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "B8",
+   "file": "納米材料：特性、應用與風險.mp4",
+   "title": "納米材料：特性、應用與風險｜荷葉點解唔會濕？｜一條片睇明 DSE 物理 B8",
+   "description": "荷葉點解唔會濕？\n一條片睇明《納米材料：特性、應用與風險》，2027 HKDSE 物理・選修「原子世界」。\n\n【三個重點】\n1. 納米材料：1–100 nm——1 nm = 10⁻⁹ m\n2. 表面積 ÷ 體積 大——納米金紅、蓮花效應\n3. 應用 ＋ 風險——健康、環境\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "原子世界",
+    "納米材料：特性、應用與風險",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

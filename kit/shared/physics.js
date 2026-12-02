@@ -644,5 +644,67 @@
     s += lbl(cx, cy + 90, '地球', '#1F6FA8', 38) + lbl(qx, qy - r - 20, '本輪', '#5B3FA8', 34);
     el.innerHTML = svgWrap(W, H, s);
   };
+
+  // alpha scattering off one nucleus (Coulomb repulsion, numerically integrated once, deterministic).
+  //   {w,h, bs:[impact params px, signed], v(px/s), d0(px, head-on closest approach), stagger(s), mode:'rutherford'|'pudding'}
+  const SCAT = {};
+  dyn.scatter = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 700, cx = W / 2, cy = H / 2, v0 = o.v || 520, d0 = o.d0 || 12, K = d0 * v0 * v0 / 2, st = o.stagger || 0.35;
+    const bs = o.bs || [-260, -180, -110, -60, -25, -8, 2, 14, 40, 90, 150, 220, 290];
+    const key = JSON.stringify([W, H, v0, d0, bs, o.mode]);
+    if (!SCAT[key]) SCAT[key] = bs.map(b => {
+      const pts = []; let x = -cx + 10, y = b, vx = v0, vy = 0; const dt = 0.0005;
+      for (let i = 0; i < 9000; i++) {
+        if (i % 33 === 0) pts.push([cx + x, cy + y]);
+        if (o.mode !== 'pudding') { const r2 = x * x + y * y, r = Math.sqrt(r2), a = K / r2; vx += a * x / r * dt; vy += a * y / r * dt; }
+        x += vx * dt; y += vy * dt; if (Math.abs(x) > cx + 40 || Math.abs(y) > cy + 40) { pts.push([cx + x, cy + y]); break; }
+      }
+      return pts;
+    });
+    let s = '';
+    if (o.mode === 'pudding') {
+      s += `<circle cx="${cx}" cy="${cy}" r="230" fill="#FFB7C5" fill-opacity="0.55" stroke="#E2483D" stroke-width="5"/>`;
+      [[-120, -90], [60, -150], [140, 20], [-40, 60], [-150, 110], [70, 140], [10, -40]].forEach(([dx, dy]) => s += `<circle cx="${cx + dx}" cy="${cy + dy}" r="16" fill="#4A6FD8" stroke="${INK}" stroke-width="4"/>`);
+      s += lbl(cx, cy + 290, '正電荷平均散開', '#A3271F', 36);
+    }
+    SCAT[key].forEach((pts, j) => {
+      const t = tl - j * st; if (t <= 0) return;
+      const n = Math.min(pts.length, Math.floor(t * 60) + 1), seg = pts.slice(0, n);
+      const [ex, ey] = seg[seg.length - 1], [sx, sy] = seg[0];
+      const ang = Math.abs(Math.atan2(ey - cy - (seg[Math.max(0, n - 3)][1] - cy), 1)) ;
+      const back = ex < sx + 200 && n === pts.length, big = Math.abs(ey - (sy)) > 120;
+      const c = o.mode === 'pudding' ? '#3FAE6B' : back ? '#E2483D' : big ? '#F2A600' : '#3FAE6B';
+      s += `<path d="${seg.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="5" stroke-opacity="0.8"/>`;
+      if (n < pts.length) s += `<circle cx="${ex}" cy="${ey}" r="11" fill="#FFD84D" stroke="${INK}" stroke-width="3"/>`;
+    });
+    if (o.mode !== 'pudding') s += `<circle cx="${cx}" cy="${cy}" r="14" fill="#E2483D" stroke="${INK}" stroke-width="4"/>` + lbl(cx + 10, cy + 60, '原子核（+）', '#A3271F', 36);
+    s += lbl(80, 40, 'α', '#B37A00', 50);
+    el.innerHTML = svgWrap(W, H, s);
+  };
+  // classical electron spiralling into the nucleus while radiating. {w,h,R(px),T(s to fall),turns}
+  dyn.spiral = (el, tl, o) => {
+    const W = o.w || 800, H = o.h || 800, cx = W / 2, cy = H / 2, R = o.R || 320, T = o.T || 5, N = o.turns || 6;
+    const P = t => { const u = Math.min(t / T, 1), r = 30 + (R - 30) * (1 - u), a = 2 * Math.PI * N * u; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#8E96A8" stroke-width="3" stroke-dasharray="10 8"/>`;
+    let d = ''; for (let i = 0; i <= 200; i++) { const [x, y] = P(tl * i / 200); d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="#7A5CE0" stroke-width="4" stroke-opacity="0.7"/>`;
+    for (let k = 0; k < 4; k++) { const ph = ((tl * 0.9 + k / 4) % 1); if (tl < T) s += `<circle cx="${cx}" cy="${cy}" r="${R * 0.4 + ph * R * 0.8}" fill="none" stroke="#F2A600" stroke-width="4" stroke-opacity="${(1 - ph) * 0.6}"/>`; }
+    s += `<circle cx="${cx}" cy="${cy}" r="30" fill="#E2483D" stroke="${INK}" stroke-width="5"/>`;
+    const [ex, ey] = P(tl); s += `<circle cx="${ex}" cy="${ey}" r="16" fill="#4A6FD8" stroke="${INK}" stroke-width="4"/>`;
+    if (tl >= T) s += lbl(cx, cy - 60, '跌入核！', '#A3271F', 50);
+    el.innerHTML = svgWrap(W, H, s);
+  };
+  // photoelectric: photons (wavy arrows) hit a metal plate; electrons fly off if f >= f0.
+  //   {w,h, rate(photons/s), col(color), emit(bool), ke(px/s electron speed), label}
+  dyn.photo = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 600, px = W - 220, rate = o.rate || 3, n = Math.floor(tl * rate) + 1, c = o.col || '#7B3FD8';
+    let s = `<rect x="${px}" y="60" width="60" height="${H - 120}" rx="12" fill="#AEB6C8" stroke="${INK}" stroke-width="6"/>` + lbl(px + 30, H - 20, o.label || '金屬', INK, 36);
+    for (let i = 0; i < n; i++) {
+      const t0 = i / rate, t = tl - t0, y = 110 + ((i * 137) % (H - 220)), fly = 1.1;
+      if (t < fly) { const x = 40 + (px - 80) * t / fly; let d = ''; for (let k = 0; k <= 30; k++) { const xx = x - 150 + k * 5; d += (k ? ' L' : 'M') + xx.toFixed(1) + ' ' + (y + 14 * Math.sin(xx / (o.wl || 10))).toFixed(1); } s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>` + `<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`; }
+      else if (o.emit !== false) { const te = t - fly, ex = px - 20 - (o.ke || 260) * te, ey = y - 0.6 * (o.ke || 260) * te * ((i % 3) - 1) * 0.5; if (ex > -20) s += `<circle cx="${ex}" cy="${ey}" r="13" fill="#4A6FD8" stroke="${INK}" stroke-width="4"/>` + lbl(ex, ey + 5, '−', '#fff', 24); }
+    }
+    el.innerHTML = svgWrap(W, H, s);
+  };
   window.PHY = { dyn, graphParts };
 })();

@@ -81,6 +81,14 @@ LIST = [  # n, slug, title, code, format, chapter
  (74, 'a06_parallax', '視差、秒差距與星等', 'A6', '公式拆解', '天文和航天科學'),
  (75, 'a07_hr', '光度、斯特藩定律與 H-R 圖', 'A7', '圖像判讀', '天文和航天科學'),
  (76, 'a08_doppler', '多普勒效應、暗物質與宇宙膨脹', 'A8', '公式拆解', '天文和航天科學'),
+ (77, 'b01_rutherford', '盧瑟福散射實驗', 'B1', '概念三幕', '原子世界'),
+ (78, 'b02_photo_results', '光電效應實驗結果', 'B2', '圖像判讀', '原子世界'),
+ (79, 'b03_einstein', '愛因斯坦光電方程', 'B3', '公式拆解', '原子世界'),
+ (80, 'b04_bohr', '線光譜與玻爾模型', 'B4', '概念三幕', '原子世界'),
+ (81, 'b05_excitation', '能級、激發與電離', 'B5', '60 秒例題', '原子世界'),
+ (82, 'b06_debroglie', '波粒二象性與德布羅意波長', 'B6', '公式拆解', '原子世界'),
+ (83, 'b07_resolving', '分辨本領與電子顯微鏡', 'B7', '比較對決', '原子世界'),
+ (84, 'b08_nano', '納米材料：特性、應用與風險', 'B8', '生活解謎', '原子世界'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []
