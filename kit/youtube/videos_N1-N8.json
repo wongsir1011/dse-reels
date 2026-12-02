@@ -1,0 +1,151 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "N1",
+   "file": "終端效率與能源標籤.mp4",
+   "title": "終端效率與能源標籤｜電費點解差一倍？｜一條片睇明 DSE 物理 N1",
+   "description": "電費點解差一倍？\n一條片睇明《終端效率與能源標籤》，2027 HKDSE 物理・選修「能量和能源的使用」。\n\n【三個重點】\n1. η = 有用輸出 ÷ 輸入——電水煲 84%\n2. 標籤：1 級最好——寫明每年耗電\n3. 電費 = kWh × 每度價錢——1 kWh = 3.6 MJ\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "能量和能源的使用",
+    "終端效率與能源標籤",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "N2",
+   "file": "白熾燈、慳電膽、LED：光通量與照度.mp4",
+   "title": "白熾燈、慳電膽、LED：光通量與照度｜一樣光，點解差咁多瓦？｜一條片睇明 DSE 物理 N2",
+   "description": "一樣光，點解差咁多瓦？\n一條片睇明《白熾燈、慳電膽、LED：光通量與照度》，2027 HKDSE 物理・選修「能量和能源的使用」。\n\n【三個重點】\n1. 白熾：熱；LED：能級——放電燈：激發 + 熒光粉\n2. 光效 = Φ ÷ P——LED 約 89 lm/W\n3. E = Φcos θ ÷ 4πr²——距離加倍 → ¼\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "能量和能源的使用",
+    "白熾燈、慳電膽、LED：光通量與照度",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "N3",
+   "file": "電熱板、電磁爐與微波爐.mp4",
+   "title": "電熱板、電磁爐與微波爐｜冇火都煮到嘢？｜一條片睇明 DSE 物理 N3",
+   "description": "冇火都煮到嘢？\n一條片睇明《電熱板、電磁爐與微波爐》，2027 HKDSE 物理・選修「能量和能源的使用」。\n\n【三個重點】\n1. 電熱板：傳導——散失多\n2. 電磁爐：渦電流——要鐵質鑊\n3. 微波爐：水分子轉動——唔放金屬\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "能量和能源的使用",
+    "電熱板、電磁爐與微波爐",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "N4",
+   "file": "冷氣機與 COP.mp4",
+   "title": "冷氣機與 COP｜用 1 kW 電搬走 3.5 kW 熱？｜一條片睇明 DSE 物理 N4",
+   "description": "用 1 kW 電搬走 3.5 kW 熱？\n一條片睇明《冷氣機與 COP》，2027 HKDSE 物理・選修「能量和能源的使用」。\n\n【三個重點】\n1. 熱泵：逆向搬熱——室內吸熱，室外放熱\n2. COP = 製冷量 ÷ 輸入——越高越慳電\n3. 排熱 = 製冷量 + 輸入——3.5 + 1.0 = 4.5 kW\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "能量和能源的使用",
+    "冷氣機與 COP",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "N5",
+   "file": "U 值與 OTTV.mp4",
+   "title": "U 值與 OTTV｜玻璃幕牆點解特別食電？｜一條片睇明 DSE 物理 N5",
+   "description": "玻璃幕牆點解特別食電？\n一條片睇明《U 值與 OTTV》，2027 HKDSE 物理・選修「能量和能源的使用」。\n\n【三個重點】\n1. Q/t = κAΔT/d——牆厚傳熱慢\n2. U = κ/d——U 越細越隔熱\n3. OTTV = (Pc + Ps)/AT——越低越慳電\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "能量和能源的使用",
+    "U 值與 OTTV",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "N6",
+   "file": "電動車、混能車與公共交通.mp4",
+   "title": "電動車、混能車與公共交通｜零排放就一定環保？｜一條片睇明 DSE 物理 N6",
+   "description": "零排放就一定環保？\n一條片睇明《電動車、混能車與公共交通》，2027 HKDSE 物理・選修「能量和能源的使用」。\n\n【三個重點】\n1. 電動車：電池 + 電動機——再生煞車\n2. 混能車：引擎 + 電動機——效率高過燃油車\n3. 公共交通最慳——每位乘客耗能最低\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "能量和能源的使用",
+    "電動車、混能車與公共交通",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "N7",
+   "file": "太陽能、風能與水力發電.mp4",
+   "title": "太陽能、風能與水力發電｜風速加倍，發電多八倍？｜一條片睇明 DSE 物理 N7",
+   "description": "風速加倍，發電多八倍？\n一條片睇明《太陽能、風能與水力發電》，2027 HKDSE 物理・選修「能量和能源的使用」。\n\n【三個重點】\n1. 太陽常數 ≈ 1.37 kW m⁻²——大氣層外\n2. P = ½ρAv³η——v 加倍 → × 8\n3. P = η(m/t)gh——勢能 → 電能\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "能量和能源的使用",
+    "太陽能、風能與水力發電",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "N8",
+   "file": "結合能曲線、核反應堆與溫室氣體.mp4",
+   "title": "結合能曲線、核反應堆與溫室氣體｜分裂同結合都放能量？｜一條片睇明 DSE 物理 N8",
+   "description": "分裂同結合都放能量？\n一條片睇明《結合能曲線、核反應堆與溫室氣體》，2027 HKDSE 物理・選修「能量和能源的使用」。\n\n【三個重點】\n1. 每核子結合能 ↑ = 穩定——Fe-56 最高\n2. 向高處走 → 放能量——重核裂變，輕核聚變\n3. 減速劑、控制棒、冷卻劑——中子減速、吸收、帶熱\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "能量和能源的使用",
+    "結合能曲線、核反應堆與溫室氣體",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

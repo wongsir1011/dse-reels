@@ -1,0 +1,151 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "M1",
+   "file": "眼睛：調節、視細胞與分辨本領.mp4",
+   "title": "眼睛：調節、視細胞與分辨本領｜眼睛點樣自動對焦？｜一條片睇明 DSE 物理 M1",
+   "description": "眼睛點樣自動對焦？\n一條片睇明《眼睛：調節、視細胞與分辨本領》，2027 HKDSE 物理・選修「醫學物理」。\n\n【三個重點】\n1. 睫狀肌改變晶狀體——近點 25 cm，遠點 ∞\n2. 視桿：暗光｜視錐：顏色——三種視錐\n3. θ ≈ 1.22λ/d——s = θ × 物距\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "醫學物理",
+    "眼睛：調節、視細胞與分辨本領",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "M2",
+   "file": "近視、遠視、老花與矯正.mp4",
+   "title": "近視、遠視、老花與矯正｜−0.5 D 係咩意思？｜一條片睇明 DSE 物理 M2",
+   "description": "−0.5 D 係咩意思？\n一條片睇明《近視、遠視、老花與矯正》，2027 HKDSE 物理・選修「醫學物理」。\n\n【三個重點】\n1. 近視焦點喺前——遠視焦點喺後\n2. 近視凹，遠視凸——老花：近點後退\n3. P = 1/f（D）——f 用米\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "醫學物理",
+    "近視、遠視、老花與矯正",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "M3",
+   "file": "聽覺與聲強級 dB.mp4",
+   "title": "聽覺與聲強級 dB｜80 dB + 80 dB = 160 dB？｜一條片睇明 DSE 物理 M3",
+   "description": "80 dB + 80 dB = 160 dB？\n一條片睇明《聽覺與聲強級 dB》，2027 HKDSE 物理・選修「醫學物理」。\n\n【三個重點】\n1. 中耳：壓強放大——耳蝸：頻率分析\n2. L = 10 log(I/I₀)——I₀ = 10⁻¹² W m⁻²\n3. 強度加倍 → +3 dB——80 + 80 → 83 dB\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "醫學物理",
+    "聽覺與聲強級 dB",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "M4",
+   "file": "超聲波：聲阻抗與反射系數.mp4",
+   "title": "超聲波：聲阻抗與反射系數｜照超聲波點解要塗凝膠？｜一條片睇明 DSE 物理 M4",
+   "description": "照超聲波點解要塗凝膠？\n一條片睇明《超聲波：聲阻抗與反射系數》，2027 HKDSE 物理・選修「醫學物理」。\n\n【三個重點】\n1. 壓電晶體——發射兼接收\n2. Z = ρc——α = (Z₂ − Z₁)²/(Z₂ + Z₁)²\n3. 塗凝膠——避免空氣 99.9% 反射\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "醫學物理",
+    "超聲波：聲阻抗與反射系數",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "M5",
+   "file": "A 掃描 vs B 掃描.mp4",
+   "title": "A 掃描 vs B 掃描｜尖峰定影像？｜一條片睇明 DSE 物理 M5",
+   "description": "尖峰定影像？\n一條片睇明《A 掃描 vs B 掃描》，2027 HKDSE 物理・選修「醫學物理」。\n\n【三個重點】\n1. A：尖峰——d = ct/2\n2. B：亮度 → 影像——二維切面\n3. 高頻清但淺——低頻深但矇\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "醫學物理",
+    "A 掃描 vs B 掃描",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "M6",
+   "file": "光纖內窺鏡.mp4",
+   "title": "光纖內窺鏡｜唔使開刀睇到胃入面？｜一條片睇明 DSE 物理 M6",
+   "description": "唔使開刀睇到胃入面？\n一條片睇明《光纖內窺鏡》，2027 HKDSE 物理・選修「醫學物理」。\n\n【三個重點】\n1. 兩束：照明、影像——物鏡 + 目鏡\n2. 全內反射——影像束要相干\n3. 微創、即時——只入有通道器官\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "醫學物理",
+    "光纖內窺鏡",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "M7",
+   "file": "X 光、半值厚度與 CT.mp4",
+   "title": "X 光、半值厚度與 CT｜點解骨頭係白色？｜一條片睇明 DSE 物理 M7",
+   "description": "點解骨頭係白色？\n一條片睇明《X 光、半值厚度與 CT》，2027 HKDSE 物理・選修「醫學物理」。\n\n【三個重點】\n1. I = I₀e^(−μx)——骨 μ 大 → 白\n2. x½ = ln 2/μ——強度減半\n3. CT：切面——X 光片：二維投影\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "醫學物理",
+    "X 光、半值厚度與 CT",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "M8",
+   "file": "醫用放射性核素與有效半衰期.mp4",
+   "title": "醫用放射性核素與有效半衰期｜注射放射性藥物安全嗎？｜一條片睇明 DSE 物理 M8",
+   "description": "注射放射性藥物安全嗎？\n一條片睇明《醫用放射性核素與有效半衰期》，2027 HKDSE 物理・選修「醫學物理」。\n\n【三個重點】\n1. Tc-99m：只放 γ——半衰期 6 h\n2. 1/Te = 1/Tp + 1/Tb——Te 最短\n3. γ 相機：功能——X 光：結構\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "醫學物理",
+    "醫用放射性核素與有效半衰期",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

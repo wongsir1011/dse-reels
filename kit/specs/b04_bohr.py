@@ -82,7 +82,7 @@ V['acts'] = [
           S('軌道上唔輻射', 330, 1200, 58, '#3FAE6B', '#fff', at='c@唔會輻射', to='d-0.1'),
           D(90, 340, 900, w=900, h=660, bare=True, items=JUMP, at='d'),
           TEX(r'hf=E_i-E_f', 340, 1040, 100, fg='#A3271F', at='d')])],
-  card=dict(hd='【玻爾假設】', rows=[('軌道：', '<em>mₑvr = nh/2π</em>'), ('穩定：', '軌道上<em>唔輻射</em>'), ('躍遷：', '<em>hf = Eᵢ − E_f</em>')])),
+  card=dict(hd='【玻爾假設】', rows=[('軌道：', '<em>mₑvr = nh/2π</em>'), ('穩定：', '軌道上<em>唔輻射</em>'), ('躍遷：', '<em>hf = E高 − E低</em>')])),
 
  dict(file='levels', tag='能級', short='能級', label='第三幕', bg=BG[2], wipe=WP[2],
   cues=[{'id': 'a', 'text': '氫原子能級等於負十三點六除 n 平方電子伏特。'},
