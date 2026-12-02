@@ -74,6 +74,19 @@ h2.ch{scroll-margin-top:84px}
 @media(max-width:600px){.nav .in{flex-wrap:wrap;gap:8px;padding:8px 12px}.search{order:-1;width:100%}.search input{width:100%}.nav .grp{display:none}h2.ch{scroll-margin-top:128px}}
 .credit{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--muted)}.credit a,footer a{color:var(--blue);font-weight:700;text-underline-offset:3px}.credit a:focus-visible,footer a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 footer.band{padding-top:0;padding-bottom:88px;text-align:center;color:var(--muted);font-size:14px}
+dialog.pl{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
+dialog.pl::backdrop{background:rgba(20,17,39,.86);backdrop-filter:blur(4px)}
+.pl .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.pl .stage{position:relative;height:min(78vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;background:#000;border:4px solid #2B2140;border-radius:22px;overflow:hidden;box-shadow:0 10px 0 #0B0716}
+.pl .stage iframe,.pl .stage video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.pl .ctl{display:flex;align-items:center;gap:10px;width:min(100%,560px);color:#fff}
+.pl .tt{flex:1;font:900 18px/1.25 "Noto Sans TC",sans-serif;text-wrap:balance;text-align:center}
+.pl .tt small{display:block;font-size:13px;font-weight:700;color:#C9BFE8}
+.pl button{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid #0B0716;background:#FFFDF4;color:#2B2140;font:900 22px sans-serif;cursor:pointer;box-shadow:0 4px 0 #0B0716}
+.pl button.x{position:absolute;top:max(12px,2vh);right:max(12px,2vw);background:var(--red);color:#fff}
+.pl button:disabled{opacity:.35;cursor:default}
+.pl button:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+.pl .sw{display:flex;gap:14px;font-size:13px}.pl .sw a{color:#FFD84D;font-weight:700}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.meta{padding:10px 12px 12px}.meta h3{font-size:17px}
   .poster .play{width:52px;height:52px}.card{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -87,7 +100,7 @@ footer.band{padding-top:0;padding-bottom:88px;text-align:center;color:var(--mute
 <header class="band">
   <span class="tag">2027 HKDSE 物理</span>
   <h1>一條片睇明 <em>DSE 物理</em></h1>
-  <p class="lead">每條片 90 秒左右：廣東話旁白、中英術語、真實數據畫嘅圖表，每部分完結有「截圖溫書」字卡。撳封面即睇，撳「下載影片」存落裝置。</p>
+  <p class="lead">每條片 90 秒左右：廣東話旁白、中英術語、真實數據畫嘅圖表，每部分完結有「截圖溫書」字卡。撳封面放大播放，撳「下載影片」存落裝置。</p>
   <p class="credit">本網站由<a href="https://www.facebook.com/groups/hongkongai" target="_blank" rel="noopener">香港人工智能關注組</a>、<a href="https://www.facebook.com/groups/ricewith2sides" target="_blank" rel="noopener">香港兩餸飯關注組</a>版主 <a href="https://www.facebook.com/adminAndrewwong/" target="_blank" rel="noopener">Andrew</a> 製作</p>
   <div class="prog"><div class="bar"><i style="width:%COUNT%%"></i></div><span style="white-space:nowrap">已出 %COUNT% / 100 條</span></div>
 </header>
@@ -100,6 +113,14 @@ footer.band{padding-top:0;padding-bottom:88px;text-align:center;color:var(--mute
   </div>
 </section>
 <footer class="band"><p>一條片睇明 DSE 物理｜本網站由<a href="https://www.facebook.com/groups/hongkongai" target="_blank" rel="noopener">香港人工智能關注組</a>、<a href="https://www.facebook.com/groups/ricewith2sides" target="_blank" rel="noopener">香港兩餸飯關注組</a>版主 <a href="https://www.facebook.com/adminAndrewwong/" target="_blank" rel="noopener">Andrew</a> 製作</p></footer>
+<dialog class="pl" id="pl" aria-label="影片播放">
+  <div class="wrap">
+    <button class="x" id="plx" aria-label="關閉">✕</button>
+    <div class="stage" id="stage"></div>
+    <div class="ctl"><button id="plp" aria-label="上一條">‹</button><div class="tt" id="plt"></div><button id="pln" aria-label="下一條">›</button></div>
+    <div class="sw" id="plsw"></div>
+  </div>
+</dialog>
 <button class="top" id="top" aria-label="回到頁頂">↑</button>
 <script>
 {
@@ -143,23 +164,36 @@ const top=document.getElementById("top");
 addEventListener("scroll",()=>top.classList.toggle("show",scrollY>900),{passive:true});
 top.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
 if(location.hash)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),50);
-const stopAll=()=>main.querySelectorAll(".poster").forEach(p=>{if(p.dataset.on){p.innerHTML=p.dataset.orig;delete p.dataset.on}});
+const dlg=document.getElementById("pl"),stage=document.getElementById("stage"),plt=document.getElementById("plt"),plsw=document.getElementById("plsw"),
+  plp=document.getElementById("plp"),pln=document.getElementById("pln");
+let cur=null,curLocal=false;
+const order=()=>[...main.querySelectorAll(".poster")].map(p=>+p.dataset.n);
 const play=(n,local)=>{
-  const v=VIDS.find(x=>x.n==n), p=main.querySelector(`.poster[data-n="${n}"]`);
-  stopAll(); p.dataset.orig=p.innerHTML; p.dataset.on=1;
-  if(v.yt&&!local){
-    p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&playsinline=1&rel=0" title="《${v.title}》" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  const v=VIDS.find(x=>x.n==n); cur=v.n; curLocal=local||!v.yt;
+  if(!curLocal){
+    stage.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&playsinline=1&rel=0" title="《${v.title}》" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   }else{
     const vid=document.createElement("video");
     vid.src=`v/${v.file}.mp4`;vid.controls=true;vid.playsInline=true;vid.poster=`v/${v.file}.jpg`;
-    p.replaceChildren(vid);vid.play().catch(()=>{});
+    stage.replaceChildren(vid);vid.play().catch(()=>{});
   }
+  plt.innerHTML=`${v.title}<small>${v.code}・${v.ch}・${mmss(v.dur)}</small>`;
+  plsw.innerHTML=(v.yt?(curLocal?`<a href="#" data-sw="yt">改用 YouTube 播放</a>`:`<a href="#" data-sw="local">YouTube 播唔到？直接播放</a>`):"")+`<a href="v/${v.file}.mp4" download="${v.title}.mp4">下載影片</a>`;
+  const o=order(),i=o.indexOf(v.n); plp.disabled=i<=0; pln.disabled=i<0||i>=o.length-1;
+  if(!dlg.open)dlg.showModal();
 };
+const step=d=>{const o=order(),i=o.indexOf(cur);if(i>=0&&o[i+d]!=null)play(o[i+d],curLocal)};
+plp.onclick=()=>step(-1);pln.onclick=()=>step(1);
+document.getElementById("plx").onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>{stage.replaceChildren();cur=null});
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("wrap"))dlg.close()});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+plsw.addEventListener("click",e=>{const a=e.target.closest("[data-sw]");if(!a)return;e.preventDefault();play(cur,a.dataset.sw==="local")});
 main.addEventListener("click",e=>{
   const l=e.target.closest("[data-local]");
   if(l){e.preventDefault();play(l.dataset.local,true);return}
   const p=e.target.closest(".poster");
-  if(p&&!p.dataset.on)play(p.dataset.n,false);
+  if(p)play(p.dataset.n,false);
 });
 }
 </script>
