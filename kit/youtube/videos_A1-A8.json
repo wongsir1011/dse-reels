@@ -1,0 +1,151 @@
+{
+ "playlist": {
+  "title": "一條片睇明 DSE 物理",
+  "description": "2027 HKDSE 物理溫習短片，每條約 90 秒。全部影片＋下載：https://wongsir1011.github.io/dse-physics/"
+ },
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "videos": [
+  {
+   "code": "A1",
+   "file": "宇宙尺度：光年與天文單位.mp4",
+   "title": "宇宙尺度：光年與天文單位｜星光可能係幾千年前發出？｜一條片睇明 DSE 物理 A1",
+   "description": "星光可能係幾千年前發出？\n一條片睇明《宇宙尺度：光年與天文單位》，2027 HKDSE 物理・選修「天文和航天科學」。\n\n【三個重點】\n1. 衛星 → 行星 → 恆星 → 星系 → 星系團——十嘅次方\n2. 1 AU ≈ 地日距離——約 1.5 × 10¹¹ m\n3. 光年係距離——約 9.46 × 10¹⁵ m\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "天文和航天科學",
+    "宇宙尺度：光年與天文單位",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "A2",
+   "file": "地心說、日心說與伽利略.mp4",
+   "title": "地心說、日心說與伽利略｜火星點解會倒退？｜一條片睇明 DSE 物理 A2",
+   "description": "火星點解會倒退？\n一條片睇明《地心說、日心說與伽利略》，2027 HKDSE 物理・選修「天文和航天科學」。\n\n【三個重點】\n1. 地心說：本輪解釋逆行——複雜\n2. 日心說：地球追過外行星——水星、金星近太陽\n3. 伽利略：木星衛星、金星相位——支持日心說\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "天文和航天科學",
+    "地心說、日心說與伽利略",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "A3",
+   "file": "克卜勒定律.mp4",
+   "title": "克卜勒定律｜近太陽點解行快啲？｜一條片睇明 DSE 物理 A3",
+   "description": "近太陽點解行快啲？\n一條片睇明《克卜勒定律》，2027 HKDSE 物理・選修「天文和航天科學」。\n\n【三個重點】\n1. 橢圓，太陽喺焦點——半長軸 a\n2. 相等時間，相等面積——近日點快\n3. T² = 4π²r³ ÷ GM——M = 中心天體\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "天文和航天科學",
+    "克卜勒定律",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "A4",
+   "file": "軌道運動與失重.mp4",
+   "title": "軌道運動與失重｜太空冇引力？｜一條片睇明 DSE 物理 A4",
+   "description": "太空冇引力？\n一條片睇明《軌道運動與失重》，2027 HKDSE 物理・選修「天文和航天科學」。\n\n【三個重點】\n1. 太空站：g 仲有約 89%——唔係冇引力\n2. 一齊自由下墜——表觀失重\n3. v = √(GM/r)——軌道越高越慢\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "天文和航天科學",
+    "軌道運動與失重",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "A5",
+   "file": "引力勢能與逃逸速度.mp4",
+   "title": "引力勢能與逃逸速度｜幾快先可以離開地球？｜一條片睇明 DSE 物理 A5",
+   "description": "幾快先可以離開地球？\n一條片睇明《引力勢能與逃逸速度》，2027 HKDSE 物理・選修「天文和航天科學」。\n\n【三個重點】\n1. U = −GMm ÷ r——無限遠 U = 0\n2. v_esc = √(2GM/R)——地球 11.2 km s⁻¹\n3. 同物體質量無關——唔好同軌道速度撈亂\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "天文和航天科學",
+    "引力勢能與逃逸速度",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "A6",
+   "file": "視差、秒差距與星等.mp4",
+   "title": "視差、秒差距與星等｜閉一隻眼就量到星嘅距離？｜一條片睇明 DSE 物理 A6",
+   "description": "閉一隻眼就量到星嘅距離？\n一條片睇明《視差、秒差距與星等》，2027 HKDSE 物理・選修「天文和航天科學」。\n\n【三個重點】\n1. 相隔半年量視差角——p = 移動角度一半\n2. d = 1 ÷ p——1 pc ≈ 3.26 ly\n3. 星等：數值細 = 光——絕對星等：10 pc\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "天文和航天科學",
+    "視差、秒差距與星等",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "A7",
+   "file": "光度、斯特藩定律與 H-R 圖.mp4",
+   "title": "光度、斯特藩定律與 H-R 圖｜星嘅顏色話俾你知乜嘢？｜一條片睇明 DSE 物理 A7",
+   "description": "星嘅顏色話俾你知乜嘢？\n一條片睇明《光度、斯特藩定律與 H-R 圖》，2027 HKDSE 物理・選修「天文和航天科學」。\n\n【三個重點】\n1. 越熱越藍白——O B A F G K M\n2. L = 4πR²σT⁴——T × 2 → L × 16\n3. H-R：左熱右冷——右上巨星，左下白矮星\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "天文和航天科學",
+    "光度、斯特藩定律與 H-R 圖",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  },
+  {
+   "code": "A8",
+   "file": "多普勒效應、暗物質與宇宙膨脹.mp4",
+   "title": "多普勒效應、暗物質與宇宙膨脹｜星光都會「變色」？｜一條片睇明 DSE 物理 A8",
+   "description": "星光都會「變色」？\n一條片睇明《多普勒效應、暗物質與宇宙膨脹》，2027 HKDSE 物理・選修「天文和航天科學」。\n\n【三個重點】\n1. Δλ ÷ λ₀ = v ÷ c——紅移 = 遠離\n2. r = vT ÷ 2π——由徑向速度曲線讀 v、T\n3. 平坦 → 暗物質；紅移 → 膨脹——\n\n【全部影片＋下載】\nhttps://wongsir1011.github.io/dse-physics/\n\n#DSE #DSE物理 #HKDSE #物理 #一條片睇明 #Shorts",
+   "tags": [
+    "DSE",
+    "DSE物理",
+    "HKDSE",
+    "HKDSE Physics",
+    "物理",
+    "天文和航天科學",
+    "多普勒效應、暗物質與宇宙膨脹",
+    "DSE溫習",
+    "一條片睇明"
+   ]
+  }
+ ]
+}

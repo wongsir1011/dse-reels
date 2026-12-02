@@ -73,6 +73,14 @@ LIST = [  # n, slug, title, code, format, chapter
  (66, 'r05_detection', '輻射探測與安全', 'R5', '生活解謎', '放射現象和核能'),
  (67, 'r06_mass_energy', '質能關係 ΔE = Δmc²', 'R6', '公式拆解', '放射現象和核能'),
  (68, 'r07_fission_fusion', '核裂變 vs 核聚變', 'R7', '比較對決', '放射現象和核能'),
+ (69, 'a01_scales', '宇宙尺度：光年與天文單位', 'A1', '概念三幕', '天文和航天科學'),
+ (70, 'a02_models', '地心說、日心說與伽利略', 'A2', '概念三幕', '天文和航天科學'),
+ (71, 'a03_kepler', '克卜勒定律', 'A3', '公式拆解', '天文和航天科學'),
+ (72, 'a04_weightless', '軌道運動與失重', 'A4', '常見錯誤', '天文和航天科學'),
+ (73, 'a05_escape', '引力勢能與逃逸速度', 'A5', '公式拆解', '天文和航天科學'),
+ (74, 'a06_parallax', '視差、秒差距與星等', 'A6', '公式拆解', '天文和航天科學'),
+ (75, 'a07_hr', '光度、斯特藩定律與 H-R 圖', 'A7', '圖像判讀', '天文和航天科學'),
+ (76, 'a08_doppler', '多普勒效應、暗物質與宇宙膨脹', 'A8', '公式拆解', '天文和航天科學'),
 ]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
 vids = []

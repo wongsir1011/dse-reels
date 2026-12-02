@@ -593,5 +593,56 @@
     }
     el.innerHTML = svgWrap(W, H, s);
   };
+
+  // Kepler orbit: ellipse (semi-major a px, ecc e), Sun at right focus; planet moves per Kepler's equation.
+  //   {w,h,a,e,T(s),sweep:[[t0,t1],..] (fractions of period, shaded areas), labels(bool), axis(bool)}
+  dyn.kepler = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 640, a = o.a || 360, e = o.e || 0.6, b = a * Math.sqrt(1 - e * e), cx = W / 2, cy = H / 2, fx = cx + a * e;
+    const pos = M => { let E = M; for (let i = 0; i < 12; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return [cx + a * Math.cos(E), cy - b * Math.sin(E)]; };
+    let s = `<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="${b}" fill="none" stroke="#8E96A8" stroke-width="5" stroke-dasharray="14 10"/>`;
+    for (const [t0, t1] of (o.sweep || [])) {
+      let d = `M${fx} ${cy}`; for (let i = 0; i <= 40; i++) { const [x, y] = pos(2 * Math.PI * (t0 + (t1 - t0) * i / 40)); d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+      s += `<path d="${d} Z" fill="#FFD84D" fill-opacity="0.55" stroke="#F2A600" stroke-width="3"/>`;
+    }
+    if (o.axis) s += `<path d="M${cx - a} ${cy} L${cx + a} ${cy}" stroke="#5B3FA8" stroke-width="4"/>` + lbl(cx - a / 2, cy - 18, 'a', '#5B3FA8', 46) + `<circle cx="${cx - a * e}" cy="${cy}" r="8" fill="#8E96A8"/>`;
+    s += `<circle cx="${fx}" cy="${cy}" r="44" fill="#FFC93C" stroke="#F2A600" stroke-width="6"/>`;
+    const [px, py] = pos(2 * Math.PI * tl / (o.T || 8));
+    s += `<circle cx="${px}" cy="${py}" r="24" fill="#4A8BD8" stroke="${INK}" stroke-width="5"/>`;
+    if (o.labels) s += lbl(cx + a - 10, cy + 70, '近日點：快', '#A3271F', 38) + lbl(cx - a + 30, cy + 70, '遠日點：慢', '#1F6FA8', 38);
+    el.innerHTML = svgWrap(W, H, s);
+  };
+  // retrograde: heliocentric top view (Earth inner fast, Mars outer slow) + apparent Mars position on a sky strip.
+  //   {w,h,T(s, Earth period), lines(bool)}
+  dyn.retro = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 900, cx = W / 2, cy = 560, rE = 150, rM = 260, TE = o.T || 8, TM = TE * 1.88;
+    const ang = t => [2 * Math.PI * t / TE - 0.6, 2 * Math.PI * t / TM + 0.35];
+    const P = (r, th) => [cx + r * Math.cos(th), cy - r * Math.sin(th)];
+    const skyY = 110, skyX = t => { const [ae, am] = ang(t), [ex, ey] = P(rE, ae), [mx, my] = P(rM, am); const dir = Math.atan2(-(my - ey), mx - ex); return cx - (dir - Math.PI / 2) * 420; };
+    let s = `<rect x="20" y="30" width="${W - 40}" height="160" rx="20" fill="#1E1A2E"/>`;
+    for (let i = 0; i < 18; i++) s += `<circle cx="${40 + (i * 97) % (W - 80)}" cy="${50 + (i * 53) % 120}" r="3" fill="#fff"/>`;
+    let d = ''; const t0 = Math.max(0, tl - 10);
+    for (let i = 0; i <= 120; i++) { const t = t0 + (tl - t0) * i / 120, x = skyX(t), y = skyY + 30 * Math.sin(2 * Math.PI * t / TE); d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="#FF8A5C" stroke-width="5"/>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${rE}" fill="none" stroke="#8E96A8" stroke-width="3" stroke-dasharray="10 8"/><circle cx="${cx}" cy="${cy}" r="${rM}" fill="none" stroke="#8E96A8" stroke-width="3" stroke-dasharray="10 8"/>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="40" fill="#FFC93C" stroke="#F2A600" stroke-width="5"/>`;
+    const [ae, am] = ang(tl), [ex, ey] = P(rE, ae), [mx, my] = P(rM, am);
+    if (o.lines !== false) { const k = 3; s += `<path d="M${ex} ${ey} L${ex + (mx - ex) * k} ${ey + (my - ey) * k}" stroke="#E2483D" stroke-width="3" stroke-dasharray="8 8"/>`; }
+    s += `<circle cx="${ex}" cy="${ey}" r="20" fill="#4A8BD8" stroke="${INK}" stroke-width="4"/><circle cx="${mx}" cy="${my}" r="18" fill="#E2483D" stroke="${INK}" stroke-width="4"/>`;
+    s += lbl(ex, ey + 50, '地球', '#1F6FA8', 34) + lbl(mx, my - 32, '火星', '#A3271F', 34) + lbl(cx, 225, '天空中火星嘅位置', '#5B3FA8', 34);
+    el.innerHTML = svgWrap(W, H, s);
+  };
+  // epicycle (geocentric): Earth centre, deferent + epicycle; planet traces loops. {w,h,T(s)}
+  dyn.epicycle = (el, tl, o) => {
+    const W = o.w || 900, H = o.h || 900, cx = W / 2, cy = H / 2, R = 270, r = 90, T = o.T || 12;
+    const P = t => { const a = 2 * Math.PI * t / T, b = 2 * Math.PI * t / (T / 5); return [cx + R * Math.cos(a) + r * Math.cos(b), cy - R * Math.sin(a) - r * Math.sin(b), cx + R * Math.cos(a), cy - R * Math.sin(a)]; };
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#8E96A8" stroke-width="4" stroke-dasharray="12 10"/>`;
+    let d = ''; for (let i = 0; i <= 300; i++) { const [x, y] = P(tl * i / 300); d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="#FF8A5C" stroke-width="5"/>`;
+    const [px, py, qx, qy] = P(tl);
+    s += `<circle cx="${qx}" cy="${qy}" r="${r}" fill="none" stroke="#5B3FA8" stroke-width="4"/><path d="M${cx} ${cy} L${qx} ${qy} L${px} ${py}" fill="none" stroke="#5B3FA8" stroke-width="3"/>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="46" fill="#4A8BD8" stroke="${INK}" stroke-width="6"/><circle cx="${px}" cy="${py}" r="20" fill="#E2483D" stroke="${INK}" stroke-width="4"/>`;
+    s += lbl(cx, cy + 90, '地球', '#1F6FA8', 38) + lbl(qx, qy - r - 20, '本輪', '#5B3FA8', 34);
+    el.innerHTML = svgWrap(W, H, s);
+  };
   window.PHY = { dyn, graphParts };
 })();
